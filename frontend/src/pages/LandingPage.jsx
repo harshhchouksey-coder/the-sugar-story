@@ -232,7 +232,18 @@ export default function LandingPage() {
       <HeroSection />
       <ValentineSection />
       <BestSellersSection />
-      {/* More sections will follow in the next part */}
+      <MenuSection />
+      <CakesSection />
+      <CheesecakesSection />
+      <OffersSection />
+      <CustomOrdersSection />
+      <OrderSection />
+      <InstagramSection />
+      <TestimonialsSection />
+      <FAQSection />
+      <ContactSection />
+      <Footer />
+      <FloatingButtons />
     </div>
   );
 }
