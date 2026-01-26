@@ -13,7 +13,7 @@ function App() {
         <meta property="og:title" content="The Sugar Story | Premium Homemade Desserts in Bhopal" />
         <meta property="og:description" content="Premium homemade desserts by Ex-Taj Chef. Jar cakes, brownies, cheesecakes, custom theme cakes. Delivery across Bhopal." />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://thesugarstory.in" />
+        <link rel="canonical" href="https://thesugarstory.co.in" />
         <script type="application/ld+json">
           {`
             {
