@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChefHat, Cake, Gift, Phone, Instagram, Heart, Star, Truck, Tag, Plus, Minus, MapPin, Clock, MessageCircle, ArrowRight, ExternalLink, Send, Check } from 'lucide-react';
-import { brandInfo, trustBadges, navLinks, valentineHampers, bestSellers, menuCategories, cakes, cheesecakes, offers, testimonials, faqs, instagramPosts } from '../data/mock';
-import { Button } from '../components/ui/button';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
+import { Menu, X, ChefHat, Cake, Gift, Instagram, MapPin, MessageCircle, ArrowRight, Check } from 'lucide-react';
+import { brandInfo, trustBadges, navLinks, valentineHampers, bestSellers } from '../data/mock';
+import { MenuSection, CakesSection, CheesecakesSection, OffersSection, CustomOrdersSection, OrderSection, InstagramSection, TestimonialsSection, FAQSection, ContactSection, Footer, FloatingButtons } from './Sections';
 
 const iconMap = {
   ChefHat: ChefHat,
   Cake: Cake,
-  Gift: Gift,
-  Tag: Tag,
-  Truck: Truck
+  Gift: Gift
 };
 
 // Header Component
