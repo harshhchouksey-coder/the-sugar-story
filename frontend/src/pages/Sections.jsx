@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Instagram, Tag, Truck, Gift, Star, Clock, Check } from 'lucide-react';
+import { MessageCircle, Instagram, Tag, Truck, Gift, Star, Clock, Check, MapPin, Send } from 'lucide-react';
 import { brandInfo, menuCategories, cakes, cheesecakes, offers, testimonials, faqs, instagramPosts } from '../data/mock';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 
