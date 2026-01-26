@@ -448,7 +448,7 @@ export const TestimonialsSection = () => (
                 <Star key={i} size={16} fill="#D4A574" color="#D4A574" />
               ))}
             </div>
-            <p className="mb-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>"{review.text}"</p>
+            <p className="mb-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>&ldquo;{review.text}&rdquo;</p>
             <p className="font-semibold" style={{ color: 'var(--chocolate)' }}>— {review.author}</p>
           </div>
         ))}
@@ -581,7 +581,7 @@ export const ContactSection = () => {
                   <Check size={40} className="text-white" />
                 </div>
                 <h4 className="text-xl mb-2" style={{ color: 'var(--chocolate)' }}>Thanks!</h4>
-                <p style={{ color: 'var(--text-muted)' }}>We'll contact you shortly on WhatsApp.</p>
+                <p style={{ color: 'var(--text-muted)' }}>We&apos;ll contact you shortly on WhatsApp.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -615,7 +615,7 @@ export const ContactSection = () => {
                     <option value="">Select occasion</option>
                     <option value="Birthday">Birthday</option>
                     <option value="Anniversary">Anniversary</option>
-                    <option value="Valentine's Day">Valentine's Day</option>
+                    <option value="Valentine Day">Valentine&apos;s Day</option>
                     <option value="Corporate Event">Corporate Event</option>
                     <option value="Baby Shower">Baby Shower</option>
                     <option value="Wedding">Wedding</option>
