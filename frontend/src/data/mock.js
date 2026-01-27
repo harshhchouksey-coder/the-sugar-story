@@ -34,7 +34,7 @@ export const images = {
 };
 
 export const trustBadges = [
-  { icon: "ChefHat", text: "Ex-Taj Chef" },
+  { icon: "ChefHat", text: "Ex Taj Chef Expertise" },
   { icon: "Cake", text: "Freshly Made" },
   { icon: "Gift", text: "Perfect for Gifting" }
 ];
