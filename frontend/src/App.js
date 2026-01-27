@@ -48,11 +48,20 @@ function App() {
     <div className="App">
       <Helmet>
         <title>The Sugar Story | Best Online Bakery in Bhopal for Cakes & Desserts</title>
-        <meta name="description" content="Order cakes, jar desserts, brownies, cookies & cheesecakes online in Bhopal. Premium homemade bakery by Ex-Taj Chef. Secure payments & fast delivery." />
-        <meta name="keywords" content="online bakery in bhopal, best bakery in bhopal, cake delivery in bhopal, order desserts online bhopal, same day cake delivery bhopal, jar cakes in bhopal, custom cakes in bhopal" />
+        <meta name="description" content="Order cakes, jar desserts, brownies, cookies & cheesecakes online in Bhopal. Premium homemade bakery by Ex-Taj Chef. Secure payments, free delivery on orders above ₹1000." />
+        <meta name="keywords" content="online bakery in bhopal, best bakery in bhopal, cake delivery bhopal, order desserts online bhopal, jar cakes bhopal, custom cakes bhopal, brownies bhopal, cheesecakes bhopal, birthday cakes bhopal, theme cakes bhopal, premium bakery bhopal, homemade desserts bhopal, valentine cakes bhopal, gift hampers bhopal" />
         <meta property="og:title" content="The Sugar Story | Premium Online Bakery in Bhopal" />
-        <meta property="og:description" content="Order premium homemade desserts online. Crafted with expertise by Ex Taj Chef. Secure payment & scheduled delivery across Bhopal." />
+        <meta property="og:description" content="Order premium homemade desserts online. Crafted with expertise by Ex Taj Chef. Secure payment & scheduled delivery across Bhopal. Free delivery on orders above ₹1000!" />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://thesugarstory.co.in" />
+        <meta property="og:site_name" content="The Sugar Story" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="The Sugar Story | Best Online Bakery in Bhopal" />
+        <meta name="twitter:description" content="Order premium homemade cakes, brownies, cheesecakes & more. Crafted by Ex Taj Chef. Secure payments & free delivery on ₹1000+." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="The Sugar Story" />
+        <meta name="geo.region" content="IN-MP" />
+        <meta name="geo.placename" content="Bhopal" />
         <link rel="canonical" href="https://thesugarstory.co.in" />
         <script type="application/ld+json">
           {`
@@ -75,7 +84,23 @@ function App() {
               "servesCuisine": "Desserts, Cakes, Bakery Items",
               "priceRange": "₹₹",
               "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking",
-              "currenciesAccepted": "INR"
+              "currenciesAccepted": "INR",
+              "areaServed": {
+                "@type": "City",
+                "name": "Bhopal"
+              },
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Bakery Menu",
+                "itemListElement": [
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Jar Cakes"}},
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Brownies"}},
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cheesecakes"}},
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cookies"}},
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Custom Cakes"}},
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Valentine Hampers"}}
+                ]
+              }
             }
           `}
         </script>
