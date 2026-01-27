@@ -71,9 +71,10 @@ export const valentineHampers = [
     badge: "Valentine Offer",
     image: "https://images.unsplash.com/photo-1571622840901-92ae138bd36e?w=400&q=80",
     items: [
-      "1 Bento / Mini Cake",
-      "4 Dessert Jars",
-      "4 Donuts"
+      "1 Bento Cake",
+      "1 Jar Cake / Glass Dessert (Any Flavour)",
+      "1 Chocolate Box",
+      "Small Rose Bouquet"
     ]
   },
   {
@@ -83,9 +84,11 @@ export const valentineHampers = [
     badge: "Premium",
     image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=400&q=80",
     items: [
-      "1 Half Kg Cake (Any Flavour)",
-      "1 Cheesecake (Half Kg)",
-      "Premium Gift Box + Note"
+      "Half Kg Cheesecake",
+      "1 Chocolate Box",
+      "1 Muffin (Any Flavour)",
+      "1 Special Note for Someone",
+      "Small Rose Bouquet"
     ]
   }
 ];
