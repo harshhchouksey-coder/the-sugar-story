@@ -300,6 +300,19 @@ async def get_delivery_settings():
         ]
     }
 
+# Custom Cake Enquiry
+@api_router.post("/custom-cake-enquiry")
+async def create_custom_cake_enquiry(enquiry: CustomCakeEnquiry):
+    """Submit a custom cake enquiry for theme cakes"""
+    try:
+        enquiry_dict = enquiry.dict()
+        await db.custom_cake_enquiries.insert_one(enquiry_dict)
+        logger.info(f"New custom cake enquiry from {enquiry.name} - {enquiry.phone}")
+        return {"success": True, "message": "Enquiry submitted successfully", "enquiry_id": enquiry.id}
+    except Exception as e:
+        logger.error(f"Error creating custom cake enquiry: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to submit enquiry")
+
 # Orders
 @api_router.post("/orders/create")
 async def create_order(order_data: OrderCreate):
