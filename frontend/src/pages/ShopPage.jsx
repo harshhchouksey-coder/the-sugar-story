@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet';
 import axios from 'axios';
 import { ShoppingCart, Plus, Minus, Filter, X, ChevronDown, Sparkles, Package, Truck, ShieldCheck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
