@@ -142,14 +142,12 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 
 ## Upcoming Tasks (Priority Order)
 
-### P1 - Launch Ready
-- [ ] Add "Shop Now" / "Order Online" button to landing page hero section
+### P1 - Post-Launch Enhancements
 - [ ] Implement email notifications (Resend) when ready
-- [ ] Add SEO meta tags with user-provided keywords
-
-### P2 - Post-Launch Enhancements
 - [ ] Admin: Add/Edit/Delete products
 - [ ] Admin: Product price updates
+
+### P2 - Marketing & Analytics
 - [ ] Instagram feed integration
 - [ ] Meta Pixel integration (user has Pixel ID)
 - [ ] PageSpeed optimization (image compression, lazy loading)
