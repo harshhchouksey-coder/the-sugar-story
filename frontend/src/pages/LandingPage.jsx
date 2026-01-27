@@ -127,10 +127,6 @@ const Header = () => {
 
 // Hero Section with Premium Design
 const HeroSection = () => {
-  const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
-  };
-
   return (
     <section id="home" className="hero-section pt-20 lg:pt-24 relative overflow-hidden">
       {/* Background Image with Overlay */}
@@ -169,12 +165,16 @@ const HeroSection = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
-                <a href="#menu" className="btn-primary text-lg px-8 shadow-lg shadow-[#C4956A]/30 hover:shadow-[#C4956A]/50">
+                <Link 
+                  to="/shop" 
+                  className="btn-primary text-lg px-8 shadow-lg shadow-[#C4956A]/30 hover:shadow-[#C4956A]/50"
+                  data-testid="hero-shop-now-btn"
+                >
+                  <ShoppingBag size={20} /> Shop Now
+                </Link>
+                <a href="#menu" className="btn-secondary text-lg px-8 border-2 border-[#C4956A] hover:bg-[#C4956A]/10 rounded-full flex items-center gap-2 justify-center font-medium transition-all" style={{ color: 'var(--chocolate)' }}>
                   View Menu <ArrowRight size={20} />
                 </a>
-                <button onClick={handleWhatsAppClick} className="btn-whatsapp text-lg px-8 shadow-lg shadow-green-500/30 hover:shadow-green-500/50">
-                  <MessageCircle size={20} /> Order Now
-                </button>
               </div>
               
               <div className="flex flex-wrap justify-center lg:justify-start gap-3 mb-6">
