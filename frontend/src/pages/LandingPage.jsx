@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChefHat, Cake, Gift, Instagram, MapPin, MessageCircle, ArrowRight, Check, Heart, Sparkles, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Menu, X, ChefHat, Cake, Gift, Instagram, MapPin, MessageCircle, ArrowRight, Check, Heart, Sparkles, Star, ShoppingBag } from 'lucide-react';
 import { brandInfo, trustBadges, navLinks, valentineHampers, bestSellers, images } from '../data/mock';
 import { MenuSection, CakesSection, CheesecakesSection, OffersSection, CustomOrdersSection, OrderSection, InstagramSection, TestimonialsSection, FAQSection, ContactSection, Footer, FloatingButtons } from './Sections';
 
