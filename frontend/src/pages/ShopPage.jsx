@@ -27,10 +27,16 @@ export default function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const { addItem, openCart } = useCart();
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+    // Check for category in URL params
+    const categoryParam = searchParams.get('category');
+    if (categoryParam) {
+      setSelectedCategory(categoryParam);
+    }
+  }, [searchParams]);
 
   const fetchProducts = async () => {
     try {
