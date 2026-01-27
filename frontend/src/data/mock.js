@@ -94,9 +94,9 @@ export const valentineHampers = [
 ];
 
 export const bestSellers = [
-  { id: 1, name: "Lotus Biscoff Jar", price: 150, description: "Rich caramel layers with premium biscoff", image: "https://images.unsplash.com/photo-1629980173150-90bb43d8ac50?w=500&q=80" },
-  { id: 2, name: "Red Velvet Jar", price: 150, description: "Classic red velvet with cream cheese", image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500&q=80" },
-  { id: 3, name: "Rasmalai Fusion Jar", price: 130, description: "Traditional meets modern dessert", image: "https://images.unsplash.com/photo-1631114494725-07444d0070f2?w=500&q=80" },
+  { id: 1, name: "Lotus Biscoff Jar", price: 190, description: "Rich caramel layers with premium biscoff", image: "https://images.unsplash.com/photo-1629980173150-90bb43d8ac50?w=500&q=80" },
+  { id: 2, name: "Red Velvet Jar", price: 190, description: "Classic red velvet with cream cheese", image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500&q=80" },
+  { id: 3, name: "Rasmalai Fusion Jar", price: 190, description: "Traditional meets modern dessert", image: "https://images.unsplash.com/photo-1631114494725-07444d0070f2?w=500&q=80" },
   { id: 4, name: "Chocolate Walnut Brownie", price: 250, description: "Dense, fudgy & loaded with walnuts", image: "https://images.unsplash.com/photo-1642423927418-fdac74328f85?w=500&q=80" },
   { id: 5, name: "Biscoff Cheesecake", price: 1000, description: "Creamy cheesecake with biscoff base", image: "https://images.unsplash.com/photo-1676300185983-d5f242babe34?w=500&q=80" },
   { id: 6, name: "Theme Cake", price: 1400, description: "Custom designed celebration cakes", image: "https://images.unsplash.com/photo-1693059740560-21151639561f?w=500&q=80" }
