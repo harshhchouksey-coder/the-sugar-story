@@ -78,6 +78,12 @@ export default function ShopPage() {
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--cream)' }}>
+      <Helmet>
+        <title>Shop Cakes & Desserts Online | The Sugar Story Bhopal</title>
+        <meta name="description" content="Browse 70+ premium desserts - jar cakes, brownies, cheesecakes, cookies & custom cakes. Order online with secure payment. Free delivery above ₹1000 in Bhopal." />
+        <link rel="canonical" href="https://thesugarstory.co.in/shop" />
+      </Helmet>
+      
       {/* Hero Banner */}
       <div className="pt-20 pb-8 px-4" style={{ background: 'linear-gradient(135deg, var(--cream-dark) 0%, var(--beige) 100%)' }}>
         <div className="container-max">
