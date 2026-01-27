@@ -22,7 +22,8 @@ const Header = () => {
   }, []);
 
   const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
+    // WhatsApp for enquiries only, not ordering
+    window.open(`https://wa.me/917906759188?text=${encodeURIComponent('Hi! I have a question about The Sugar Story.')}`, '_blank');
   };
 
   const handleInstagramClick = () => {
@@ -57,13 +58,14 @@ const Header = () => {
           </nav>
           
           <div className="flex items-center gap-3">
-            <button 
-              onClick={handleWhatsAppClick}
-              className="hidden md:flex btn-whatsapp text-sm shadow-lg shadow-green-500/20 hover:shadow-green-500/30"
+            <Link 
+              to="/shop"
+              className="hidden md:flex btn-primary text-sm shadow-lg shadow-[#C4956A]/20 hover:shadow-[#C4956A]/30"
+              data-testid="header-shop-btn"
             >
-              <MessageCircle size={18} />
-              WhatsApp
-            </button>
+              <ShoppingBag size={18} />
+              Shop Now
+            </Link>
             <button 
               onClick={handleInstagramClick}
               className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 text-white shadow-lg"
@@ -109,8 +111,15 @@ const Header = () => {
           </a>
         ))}
         <div className="flex flex-col gap-3 mt-6 w-full max-w-xs">
+          <Link 
+            to="/shop" 
+            onClick={() => setMobileMenuOpen(false)} 
+            className="btn-primary text-center justify-center w-full"
+          >
+            <ShoppingBag size={18} /> Shop Now
+          </Link>
           <button onClick={handleWhatsAppClick} className="btn-whatsapp text-center justify-center w-full">
-            <MessageCircle size={18} /> Order on WhatsApp
+            <MessageCircle size={18} /> Enquiries
           </button>
           <button 
             onClick={handleInstagramClick} 
