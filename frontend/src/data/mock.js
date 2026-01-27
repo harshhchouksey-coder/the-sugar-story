@@ -104,24 +104,24 @@ export const bestSellers = [
 
 export const menuCategories = {
   jarCakes: {
-    title: "Jar Cake / Dessert Jar",
+    title: "Jar Cake / Glass Dessert",
     emoji: "🫙",
     image: "https://images.unsplash.com/photo-1629980173150-90bb43d8ac50?w=300&q=80",
     items: [
-      { name: "Pineapple", price: 100, icon: "🍍" },
-      { name: "Butterscotch Crunch", price: 100, icon: "🍯" },
-      { name: "Vanilla Caramel Swirl", price: 100, icon: "🍮" },
-      { name: "Black Forest", price: 100, icon: "🍒" },
-      { name: "White Forest", price: 100, icon: "🤍" },
-      { name: "Mix Fruit", price: 120, icon: "🍓" },
-      { name: "Chocolate Choco Chip", price: 120, icon: "🍫" },
-      { name: "Blueberry Bliss", price: 120, icon: "🫐" },
-      { name: "Oreo Chocolate", price: 120, icon: "🍪" },
-      { name: "Tiramisu", price: 120, icon: "☕" },
-      { name: "Rasmalai Fusion", price: 130, icon: "🪔" },
-      { name: "Chocolate Hazelnut", price: 140, icon: "🌰" },
-      { name: "Red Velvet", price: 150, icon: "❤️" },
-      { name: "Lotus Biscoff", price: 150, icon: "✨" }
+      { name: "Pineapple", price: 140, icon: "🍍" },
+      { name: "Butterscotch", price: 140, icon: "🍯" },
+      { name: "Vanilla Caramel", price: 140, icon: "🍮" },
+      { name: "Black Forest", price: 150, icon: "🍒" },
+      { name: "White Forest", price: 150, icon: "🤍" },
+      { name: "Choco Choco Chip", price: 150, icon: "🍫" },
+      { name: "Mix Fruit", price: 170, icon: "🍓" },
+      { name: "Blueberry Bliss", price: 170, icon: "🫐" },
+      { name: "Oreo Choco", price: 170, icon: "🍪" },
+      { name: "Tiramisu", price: 170, icon: "☕" },
+      { name: "Rasmalai Fusion", price: 190, icon: "🪔" },
+      { name: "Choco Hazelnut", price: 190, icon: "🌰" },
+      { name: "Red Velvet", price: 190, icon: "❤️" },
+      { name: "Lotus Biscoff", price: 190, icon: "✨" }
     ]
   },
   brownies: {
@@ -130,15 +130,15 @@ export const menuCategories = {
     image: "https://images.unsplash.com/photo-1642423927418-fdac74328f85?w=300&q=80",
     note: "Other flavours available on pre-order!",
     items: [
-      { name: "Chocolate Walnut Brownie", price: 250, weight: "250g", icon: "🌰" },
-      { name: "Chocolate Fudge Brownie", price: 250, weight: "250g", icon: "🤎" }
+      { name: "Chocolate Walnut Brownie", price: 250, weight: "200g", icon: "🌰" },
+      { name: "Chocolate Fudge Brownie", price: 250, weight: "200g", icon: "🤎" }
     ]
   },
   teaCakes: {
     title: "Tea Cake Menu",
     emoji: "🍰",
     image: "https://images.unsplash.com/photo-1617996884841-3949eaec3448?w=300&q=80",
-    note: "250g Each",
+    note: "200g Each",
     items: [
       { name: "Banana Walnut Tea Cake", price: 220, icon: "🍌" },
       { name: "Tutti Frutti Tea Cake", price: 200, icon: "🍒" },
