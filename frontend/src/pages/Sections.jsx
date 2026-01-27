@@ -670,7 +670,7 @@ export const Footer = () => {
               </h4>
             </div>
             <p className="mb-4 max-w-md" style={{ color: 'var(--gold-light)', opacity: 0.8 }}>
-              Premium homemade bakery in Bhopal offering jar cakes, brownies, cheesecakes, cookies, donuts and custom theme cakes. Crafted by an Ex-Taj Chef.
+              Premium homemade bakery in Bhopal offering jar cakes, brownies, cheesecakes, cookies, donuts and custom theme cakes. Crafted with expertise by an Ex Taj Chef.
             </p>
             <p className="text-sm" style={{ color: 'var(--gold-light)', opacity: 0.6 }}>
               Homemade • Premium • Freshly Baked
