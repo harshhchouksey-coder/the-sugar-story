@@ -128,6 +128,18 @@ class AdminUser(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     email: EmailStr
     password_hash: str
+
+class CustomCakeEnquiry(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    phone: str
+    occasion: str
+    delivery_date: str
+    weight: str
+    flavor: str = ""
+    message: str = ""
+    status: str = "pending"  # pending, contacted, quoted, confirmed, rejected
+    created_at: datetime = Field(default_factory=datetime.utcnow)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class OrderStatusUpdate(BaseModel):
