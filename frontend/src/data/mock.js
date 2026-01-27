@@ -236,7 +236,7 @@ export const offers = [
 export const testimonials = [
   { id: 1, text: "Super fresh and premium taste! The Biscoff jar was absolutely divine. Best desserts I've had in Bhopal!", author: "Priya S.", rating: 5 },
   { id: 2, text: "Best jar cakes in Bhopal. Ordered for my anniversary and the theme cake was perfection!", author: "Rahul M.", rating: 5 },
-  { id: 3, text: "Theme cake design exceeded expectations. The attention to detail shows the Ex-Taj chef expertise!", author: "Sneha K.", rating: 5 },
+  { id: 3, text: "Theme cake design exceeded expectations. The attention to detail shows the Ex Taj Chef expertise!", author: "Sneha K.", rating: 5 },
   { id: 4, text: "Loved the Biscoff cheesecake! So creamy and rich. Already ordered again for my friend's birthday.", author: "Amit P.", rating: 5 }
 ];
 
