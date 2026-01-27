@@ -3,7 +3,7 @@
 export const brandInfo = {
   name: "The Sugar Story",
   tagline: "Premium Homemade Desserts in Bhopal",
-  subTagline: "Crafted by an Ex-Taj Chef • Freshly baked • Premium ingredients • Made to order",
+  subTagline: "Crafted with expertise by an Ex Taj Chef • Freshly baked • Premium ingredients • Prepared on Order",
   whatsapp: "+917906759188",
   whatsappLink: "https://wa.me/917906759188?text=Hi!%20I%20would%20like%20to%20place%20an%20order%20from%20The%20Sugar%20Story.",
   instagram: "@thesugar_story",
