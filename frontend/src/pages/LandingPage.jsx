@@ -265,11 +265,6 @@ const HeroSection = () => {
 
 // Valentine Hampers Section with Images
 const ValentineSection = () => {
-  const handleWhatsAppOrder = (hamperName) => {
-    const message = `Hi! I would like to order the ${hamperName} from The Sugar Story.`;
-    window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
     <section id="valentine" className="section-padding relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #F5E1DC 0%, var(--cream) 100%)' }}>
       {/* Decorative Hearts */}
@@ -321,12 +316,12 @@ const ValentineSection = () => {
                     ))}
                   </ul>
                   
-                  <button 
-                    onClick={() => handleWhatsAppOrder(hamper.name)}
+                  <Link 
+                    to="/shop"
                     className="btn-primary w-full justify-center text-sm group-hover:shadow-lg transition-shadow"
                   >
-                    <MessageCircle size={16} /> Order Now
-                  </button>
+                    <ShoppingBag size={16} /> Order Now
+                  </Link>
                 </div>
               </div>
             </div>
@@ -343,10 +338,6 @@ const ValentineSection = () => {
 
 // Best Sellers Section with Premium Cards
 const BestSellersSection = () => {
-  const handleWhatsAppOrder = (productName) => {
-    const message = `Hi! I would like to order ${productName} from The Sugar Story.`;
-    window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
-  };
 
   return (
     <section className="section-padding bg-cream relative overflow-hidden">
