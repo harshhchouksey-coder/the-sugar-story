@@ -193,7 +193,7 @@ export const menuCategories = {
 };
 
 export const cakes = [
-  { name: "Theme Cakes", halfKg: 1400, oneKg: 2300, icon: "🎂", image: "https://images.unsplash.com/photo-1693059740560-21151639561f?w=400&q=80" },
+  { name: "Theme Cakes", halfKg: 1400, oneKg: 2500, icon: "🎂", image: "https://images.unsplash.com/photo-1693059740560-21151639561f?w=400&q=80" },
   { name: "Pineapple Cake", halfKg: 800, oneKg: 1500, icon: "🍍", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" },
   { name: "Butterscotch Cake", halfKg: 800, oneKg: 1500, icon: "🥮", image: "https://images.unsplash.com/photo-1571622840901-92ae138bd36e?w=400&q=80" },
   { name: "Mix Fruit Cake", halfKg: 900, oneKg: 1700, icon: "🍓", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" },
