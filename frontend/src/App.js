@@ -120,6 +120,16 @@ function App() {
                   <ShopPage />
                 </ShopLayout>
               } />
+              <Route path="/product/:productId" element={
+                <ShopLayout>
+                  <ProductDetailPage />
+                </ShopLayout>
+              } />
+              <Route path="/custom-cake" element={
+                <ShopLayout>
+                  <CustomCakeEnquiryPage />
+                </ShopLayout>
+              } />
               <Route path="/checkout" element={
                 <ShopLayout>
                   <CheckoutPage />
