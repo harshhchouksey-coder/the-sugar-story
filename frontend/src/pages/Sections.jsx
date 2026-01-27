@@ -1,9 +1,10 @@
 import React from 'react';
-import { MessageCircle, Instagram, Tag, Truck, Gift, Star, Clock, Check, MapPin, Send, Quote, ChevronRight, Sparkles, Heart, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MessageCircle, Instagram, Tag, Truck, Gift, Star, Clock, Check, MapPin, Send, Quote, ChevronRight, Sparkles, Heart, Phone, ShoppingBag, Cake } from 'lucide-react';
 import { brandInfo, menuCategories, cakes, cheesecakes, offers, testimonials, faqs, instagramPosts } from '../data/mock';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 
-// Full Menu Section with Category Images
+// Full Menu Section with Category Images - Links to Shop
 export const MenuSection = () => (
   <section id="menu" className="section-padding relative overflow-hidden" style={{ background: 'var(--cream-dark)' }}>
     <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[var(--cream)] to-transparent" />
@@ -15,7 +16,7 @@ export const MenuSection = () => (
           <Sparkles size={16} /> Full Menu
         </span>
         <h2>Complete Dessert Menu with Prices</h2>
-        <p>Prices are in INR. Pre-order recommended for best experience.</p>
+        <p>Prices are in INR. All items available for online order.</p>
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -54,20 +55,31 @@ export const MenuSection = () => (
                 </div>
               ))}
             </div>
+            
+            {/* Order Button for each category */}
+            <Link 
+              to="/shop"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all"
+              style={{ color: 'var(--caramel)' }}
+            >
+              Order {category.title} <ChevronRight size={16} />
+            </Link>
           </div>
         ))}
+      </div>
+      
+      {/* CTA to Shop */}
+      <div className="text-center mt-10">
+        <Link to="/shop" className="btn-primary text-lg px-8 shadow-lg">
+          <ShoppingBag size={20} /> Order Online Now
+        </Link>
       </div>
     </div>
   </section>
 );
 
-// Cakes Section with Premium Cards and Images
+// Cakes Section - Regular cakes go to Shop, Theme cakes to Custom Enquiry
 export const CakesSection = () => {
-  const handleWhatsAppOrder = (cakeName) => {
-    const message = `Hi! I would like to order ${cakeName} from The Sugar Story.`;
-    window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
     <section id="cakes" className="section-padding bg-cream relative overflow-hidden">
       <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-gradient-to-tl from-[#D4A574]/10 to-transparent blur-3xl" />
@@ -83,42 +95,55 @@ export const CakesSection = () => {
         </div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-          {cakes.map((cake, index) => (
-            <div key={index} className="group animate-fadeInUp" style={{ animationDelay: `${index * 0.05}s` }}>
-              <div className="cake-card h-full flex flex-col overflow-hidden">
-                {/* Image */}
-                {cake.image && (
-                  <div className="relative h-32 overflow-hidden">
-                    <img 
-                      src={cake.image} 
-                      alt={`${cake.name} in Bhopal`}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+          {cakes.map((cake, index) => {
+            const isThemeCake = cake.name === 'Theme Cakes';
+            return (
+              <div key={index} className="group animate-fadeInUp" style={{ animationDelay: `${index * 0.05}s` }}>
+                <div className="cake-card h-full flex flex-col overflow-hidden">
+                  {/* Image */}
+                  {cake.image && (
+                    <div className="relative h-32 overflow-hidden">
+                      <img 
+                        src={cake.image} 
+                        alt={`${cake.name} in Bhopal`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+                      {isThemeCake && (
+                        <span className="absolute top-2 left-2 px-2 py-1 text-xs font-medium text-white rounded-full"
+                          style={{ background: 'linear-gradient(135deg, #C4956A, #A67B5B)' }}>
+                          Custom
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  <div className="p-4 flex-1 flex flex-col text-center">
+                    <span className="text-3xl mb-2">{cake.icon}</span>
+                    <h4 className="text-sm lg:text-base mb-3 font-semibold" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>{cake.name}</h4>
+                    <div className="space-y-1 mb-4 flex-1">
+                      <p className="text-xs lg:text-sm" style={{ color: 'var(--text-muted)' }}>
+                        Half kg: <span className="price font-bold">₹{cake.halfKg}</span>
+                      </p>
+                      <p className="text-xs lg:text-sm" style={{ color: 'var(--text-muted)' }}>
+                        1 kg: <span className="price font-bold">₹{cake.oneKg}</span>
+                      </p>
+                    </div>
+                    <Link 
+                      to={isThemeCake ? "/custom-cake" : "/shop?category=Cakes"}
+                      className="text-xs py-2 px-3 rounded-full font-medium transition-all hover:shadow-md flex items-center justify-center gap-1"
+                      style={{ background: 'var(--caramel)', color: 'white' }}
+                    >
+                      {isThemeCake ? (
+                        <><Cake size={14} /> Get Quote</>
+                      ) : (
+                        <><ShoppingBag size={14} /> Order Now</>
+                      )}
+                    </Link>
                   </div>
-                )}
-                <div className="p-4 flex-1 flex flex-col text-center">
-                  <span className="text-3xl mb-2">{cake.icon}</span>
-                  <h4 className="text-sm lg:text-base mb-3 font-semibold" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>{cake.name}</h4>
-                  <div className="space-y-1 mb-4 flex-1">
-                    <p className="text-xs lg:text-sm" style={{ color: 'var(--text-muted)' }}>
-                      Half kg: <span className="price font-bold">₹{cake.halfKg}</span>
-                    </p>
-                    <p className="text-xs lg:text-sm" style={{ color: 'var(--text-muted)' }}>
-                      1 kg: <span className="price font-bold">₹{cake.oneKg}</span>
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => handleWhatsAppOrder(cake.name)}
-                    className="text-xs py-2 px-3 rounded-full font-medium transition-all opacity-0 group-hover:opacity-100"
-                    style={{ background: 'var(--caramel)', color: 'white' }}
-                  >
-                    Order Now
-                  </button>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         
         <div className="mt-10 p-6 rounded-3xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--cream-dark), var(--beige))' }}>
@@ -126,19 +151,17 @@ export const CakesSection = () => {
           <p className="font-medium" style={{ color: 'var(--text-secondary)' }}>
             All cakes can be customized – themes, designs, any size (half kg to multi-tier), flavor variations.
           </p>
+          <Link to="/custom-cake" className="inline-flex items-center gap-2 mt-4 text-sm font-medium hover:underline" style={{ color: 'var(--caramel-dark)' }}>
+            Request Custom Design <ChevronRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
   );
 };
 
-// Cheesecakes Section with Images
+// Cheesecakes Section - All orderable via Shop
 export const CheesecakesSection = () => {
-  const handleWhatsAppOrder = (cakeName) => {
-    const message = `Hi! I would like to order ${cakeName} from The Sugar Story.`;
-    window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
     <section id="cheesecakes" className="section-padding relative overflow-hidden" style={{ background: 'linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%)' }}>
       <div className="container-max relative z-10">
@@ -177,13 +200,13 @@ export const CheesecakesSection = () => {
                       1 kg: <span className="price font-bold">₹{cake.oneKg}</span>
                     </p>
                   </div>
-                  <button 
-                    onClick={() => handleWhatsAppOrder(cake.name)}
-                    className="text-xs py-2 px-3 rounded-full font-medium transition-all"
+                  <Link 
+                    to="/shop?category=Cheesecakes"
+                    className="text-xs py-2 px-3 rounded-full font-medium transition-all hover:shadow-md flex items-center justify-center gap-1"
                     style={{ background: 'var(--caramel)', color: 'white' }}
                   >
-                    Order Now
-                  </button>
+                    <ShoppingBag size={14} /> Order Now
+                  </Link>
                 </div>
               </div>
             </div>
@@ -231,19 +254,14 @@ export const OffersSection = () => (
       </div>
       
       <p className="text-center mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>
-        *Offers may change weekly. Confirm on WhatsApp before ordering.
+        *Offers applied automatically at checkout.
       </p>
     </div>
   </section>
 );
 
-// Custom Orders Section - Enhanced
+// Custom Orders Section - Links to Custom Cake Enquiry Page
 export const CustomOrdersSection = () => {
-  const handleCustomOrderClick = () => {
-    const message = "Hi! I would like to inquire about a custom cake order from The Sugar Story.";
-    window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
     <section className="section-padding relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--chocolate) 0%, var(--chocolate-light) 100%)' }}>
       {/* Decorative */}
@@ -272,9 +290,9 @@ export const CustomOrdersSection = () => {
                 ))}
               </div>
               
-              <button onClick={handleCustomOrderClick} className="btn-whatsapp text-lg px-8 shadow-lg shadow-green-500/30">
-                <MessageCircle size={20} /> Get Custom Cake Quote
-              </button>
+              <Link to="/custom-cake" className="btn-primary text-lg px-8 shadow-lg shadow-[#C4956A]/30 inline-flex items-center gap-2">
+                <Cake size={20} /> Get Custom Cake Quote
+              </Link>
             </div>
 
             {/* Image */}
@@ -306,23 +324,15 @@ export const CustomOrdersSection = () => {
   );
 };
 
-// Order Section - Enhanced
+// Order Section - How to Order (Website focused)
 export const OrderSection = () => {
-  const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
-  };
-
-  const handleInstagramClick = () => {
-    window.open(brandInfo.instagramLink, '_blank');
-  };
-
   return (
     <section id="order" className="section-padding relative overflow-hidden" style={{ background: 'var(--cream-dark)' }}>
       <div className="container-max relative z-10">
         <div className="section-title">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4" 
-            style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)', color: 'white' }}>
-            <MessageCircle size={16} /> Easy Ordering
+            style={{ background: 'linear-gradient(135deg, #C4956A, #D4A574)', color: 'white' }}>
+            <ShoppingBag size={16} /> Easy Ordering
           </span>
           <h2>Order Cakes & Desserts Online in Bhopal</h2>
           <p>Simple 3-step ordering process</p>
@@ -335,9 +345,9 @@ export const OrderSection = () => {
             
             <div className="space-y-8">
               {[
-                { step: 1, title: 'Choose items from menu', desc: 'Browse our delicious selection of jar cakes, brownies, cheesecakes & more' },
-                { step: 2, title: 'Share delivery date & quantity', desc: 'Tell us when you need it and how many servings' },
-                { step: 3, title: 'Confirm order on WhatsApp', desc: 'Quick confirmation, payment & delivery updates' }
+                { step: 1, title: 'Browse & Select', desc: 'Explore our menu and add your favorite desserts to cart' },
+                { step: 2, title: 'Choose Delivery Date', desc: 'Select your preferred delivery date and time slot' },
+                { step: 3, title: 'Pay Securely Online', desc: 'Complete payment via UPI, Card, or Net Banking' }
               ].map((item, index) => (
                 <div key={item.step} className="order-step animate-fadeInUp bg-white rounded-2xl p-6 shadow-sm" style={{ animationDelay: `${index * 0.1}s` }}>
                   <div className="step-number shadow-lg">{item.step}</div>
@@ -353,22 +363,18 @@ export const OrderSection = () => {
         
         <div className="p-6 rounded-3xl mt-10 max-w-2xl mx-auto" style={{ background: 'var(--cream)' }}>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            <li className="flex items-center gap-2"><Clock size={16} style={{ color: 'var(--caramel)' }} />Same day availability depends on slots</li>
+            <li className="flex items-center gap-2"><Truck size={16} style={{ color: 'var(--caramel)' }} />Free delivery above ₹1000</li>
             <li className="flex items-center gap-2"><Gift size={16} style={{ color: 'var(--caramel)' }} />Bulk / party orders available</li>
           </ul>
         </div>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-          <button onClick={handleWhatsAppClick} className="btn-whatsapp text-lg px-8 shadow-lg shadow-green-500/30">
-            <MessageCircle size={20} /> Order on WhatsApp
-          </button>
-          <button 
-            onClick={handleInstagramClick} 
-            className="flex items-center justify-center gap-2 px-8 py-3 rounded-full text-lg font-medium text-white shadow-lg transition-transform hover:scale-105"
-            style={{ background: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
-          >
-            <Instagram size={20} /> DM on Instagram
-          </button>
+          <Link to="/shop" className="btn-primary text-lg px-8 shadow-lg shadow-[#C4956A]/30">
+            <ShoppingBag size={20} /> Shop Now
+          </Link>
+          <Link to="/custom-cake" className="btn-secondary text-lg px-8 border-2 rounded-full flex items-center justify-center gap-2 font-medium transition-all hover:bg-[#C4956A]/10" style={{ borderColor: 'var(--caramel)', color: 'var(--chocolate)' }}>
+            <Cake size={20} /> Custom Cake
+          </Link>
         </div>
       </div>
     </section>
@@ -457,7 +463,7 @@ export const TestimonialsSection = () => (
   </section>
 );
 
-// FAQ Section - Enhanced
+// FAQ Section - Updated answers
 export const FAQSection = () => (
   <section className="section-padding bg-cream relative overflow-hidden">
     <div className="container-max relative z-10">
@@ -472,10 +478,18 @@ export const FAQSection = () => (
       
       <div className="max-w-3xl mx-auto">
         <Accordion type="single" collapsible className="space-y-4">
+          <AccordionItem value="item-0" className="bg-white rounded-2xl px-6 border-none shadow-sm overflow-hidden">
+            <AccordionTrigger className="text-left hover:no-underline py-5" style={{ color: 'var(--chocolate)' }}>
+              <span className="font-medium pr-4">How do I place an order?</span>
+            </AccordionTrigger>
+            <AccordionContent className="pb-5" style={{ color: 'var(--text-secondary)' }}>
+              Simply browse our shop, add items to your cart, choose your delivery date, and pay securely online. For custom theme cakes, fill out our custom enquiry form.
+            </AccordionContent>
+          </AccordionItem>
           {faqs.map((faq, index) => (
             <AccordionItem 
               key={index} 
-              value={`item-${index}`}
+              value={`item-${index + 1}`}
               className="bg-white rounded-2xl px-6 border-none shadow-sm overflow-hidden"
             >
               <AccordionTrigger className="text-left hover:no-underline py-5" style={{ color: 'var(--chocolate)' }}>
@@ -492,15 +506,15 @@ export const FAQSection = () => (
   </section>
 );
 
-// Contact Section - Enhanced
+// Contact Section - WhatsApp for enquiries only
 export const ContactSection = () => {
   const [formData, setFormData] = React.useState({ name: '', phone: '', occasion: '', message: '' });
   const [submitted, setSubmitted] = React.useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Open WhatsApp with form data
-    const message = `Hi! I'm ${formData.name}.\nPhone: ${formData.phone}\nOccasion: ${formData.occasion}\nMessage: ${formData.message}`;
+    // Open WhatsApp with enquiry (not order)
+    const message = `Hi! I have an enquiry.\n\nName: ${formData.name}\nPhone: ${formData.phone}\nOccasion: ${formData.occasion}\nMessage: ${formData.message}`;
     window.open(`https://wa.me/917906759188?text=${encodeURIComponent(message)}`, '_blank');
     setSubmitted(true);
     setTimeout(() => {
@@ -510,7 +524,7 @@ export const ContactSection = () => {
   };
 
   const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
+    window.open(`https://wa.me/917906759188?text=${encodeURIComponent('Hi! I have a question about The Sugar Story.')}`, '_blank');
   };
 
   const handleInstagramClick = () => {
@@ -528,7 +542,7 @@ export const ContactSection = () => {
             </span>
             <h2 className="mb-4" style={{ color: 'var(--chocolate)' }}>Get in Touch</h2>
             <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
-              Have a question or want to place a custom order? Reach out to us!
+              Have a question or need help? Reach out to us for enquiries and support.
             </p>
             
             <div className="space-y-4">
@@ -540,7 +554,7 @@ export const ContactSection = () => {
                   <MessageCircle size={26} className="text-white" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold" style={{ color: 'var(--chocolate)' }}>WhatsApp</p>
+                  <p className="font-semibold" style={{ color: 'var(--chocolate)' }}>WhatsApp (Enquiries)</p>
                   <p style={{ color: 'var(--text-muted)' }}>{brandInfo.whatsapp}</p>
                 </div>
                 <ChevronRight size={20} className="text-gray-400 group-hover:translate-x-1 transition-transform" />
@@ -570,10 +584,20 @@ export const ContactSection = () => {
                 </div>
               </div>
             </div>
+            
+            {/* Order CTA */}
+            <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-[#C4956A]/20 to-[#D4A574]/20">
+              <p className="text-sm mb-3" style={{ color: 'var(--chocolate)' }}>
+                <strong>Ready to order?</strong> Place your order directly on our website.
+              </p>
+              <Link to="/shop" className="btn-primary text-sm">
+                <ShoppingBag size={16} /> Shop Now
+              </Link>
+            </div>
           </div>
           
           <div className="contact-form">
-            <h3 className="mb-6" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>Send an Inquiry</h3>
+            <h3 className="mb-6" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>Send an Enquiry</h3>
             
             {submitted ? (
               <div className="text-center py-12">
@@ -581,7 +605,7 @@ export const ContactSection = () => {
                   <Check size={40} className="text-white" />
                 </div>
                 <h4 className="text-xl mb-2" style={{ color: 'var(--chocolate)' }}>Thanks!</h4>
-                <p style={{ color: 'var(--text-muted)' }}>We&apos;ll contact you shortly on WhatsApp.</p>
+                <p style={{ color: 'var(--text-muted)' }}>We&apos;ll get back to you shortly.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -607,18 +631,17 @@ export const ContactSection = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Occasion</label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>Enquiry Type</label>
                   <select 
                     value={formData.occasion}
                     onChange={(e) => setFormData({...formData, occasion: e.target.value})}
                   >
-                    <option value="">Select occasion</option>
-                    <option value="Birthday">Birthday</option>
-                    <option value="Anniversary">Anniversary</option>
-                    <option value="Valentine Day">Valentine&apos;s Day</option>
-                    <option value="Corporate Event">Corporate Event</option>
-                    <option value="Baby Shower">Baby Shower</option>
-                    <option value="Wedding">Wedding</option>
+                    <option value="">Select type</option>
+                    <option value="General Question">General Question</option>
+                    <option value="Bulk Order Enquiry">Bulk Order Enquiry</option>
+                    <option value="Delivery Question">Delivery Question</option>
+                    <option value="Custom Cake">Custom Cake</option>
+                    <option value="Feedback">Feedback</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -628,11 +651,11 @@ export const ContactSection = () => {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    placeholder="Tell us about your requirements..."
+                    placeholder="Tell us your question..."
                   />
                 </div>
                 <button type="submit" className="btn-primary w-full justify-center shadow-lg shadow-[#C4956A]/30">
-                  <Send size={18} /> Send via WhatsApp
+                  <Send size={18} /> Send Enquiry
                 </button>
               </form>
             )}
@@ -645,10 +668,6 @@ export const ContactSection = () => {
 
 // Footer - Enhanced
 export const Footer = () => {
-  const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
-  };
-
   const handleInstagramClick = () => {
     window.open(brandInfo.instagramLink, '_blank');
   };
@@ -680,7 +699,13 @@ export const Footer = () => {
           <div>
             <h5 className="font-semibold mb-4" style={{ color: 'var(--gold-light)' }}>Quick Links</h5>
             <ul className="space-y-3">
-              {['Menu', 'Cakes', 'Cheesecakes', 'Valentine Hampers', 'Offers'].map((link) => (
+              <li>
+                <Link to="/shop" className="text-sm hover:underline flex items-center gap-2 group" style={{ color: 'var(--cream)' }}>
+                  <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Shop Online
+                </Link>
+              </li>
+              {['Menu', 'Cakes', 'Cheesecakes', 'Offers'].map((link) => (
                 <li key={link}>
                   <a href={`#${link.toLowerCase().replace(' ', '-')}`} className="text-sm hover:underline flex items-center gap-2 group" style={{ color: 'var(--cream)' }}>
                     <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -688,16 +713,20 @@ export const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link to="/custom-cake" className="text-sm hover:underline flex items-center gap-2 group" style={{ color: 'var(--cream)' }}>
+                  <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Custom Cakes
+                </Link>
+              </li>
             </ul>
           </div>
           
           <div>
             <h5 className="font-semibold mb-4" style={{ color: 'var(--gold-light)' }}>Contact Us</h5>
             <ul className="space-y-3">
-              <li>
-                <button onClick={handleWhatsAppClick} className="flex items-center gap-3 text-sm hover:underline" style={{ color: 'var(--cream)' }}>
-                  <Phone size={16} /> {brandInfo.whatsapp}
-                </button>
+              <li className="flex items-center gap-3 text-sm" style={{ color: 'var(--cream)' }}>
+                <Phone size={16} /> {brandInfo.whatsapp}
               </li>
               <li>
                 <button onClick={handleInstagramClick} className="flex items-center gap-3 text-sm hover:underline" style={{ color: 'var(--cream)' }}>
@@ -710,12 +739,13 @@ export const Footer = () => {
             </ul>
             
             <div className="flex gap-3 mt-6">
-              <button 
-                onClick={handleWhatsAppClick}
-                className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center hover:bg-green-600 transition-colors"
+              <Link 
+                to="/shop"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+                style={{ background: 'var(--caramel)' }}
               >
-                <MessageCircle size={18} className="text-white" />
-              </button>
+                <ShoppingBag size={18} className="text-white" />
+              </Link>
               <button 
                 onClick={handleInstagramClick}
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
@@ -737,32 +767,30 @@ export const Footer = () => {
   );
 };
 
-// Floating Buttons - Enhanced
+// Floating Buttons - WhatsApp for enquiries, Shop for orders
 export const FloatingButtons = () => {
   const handleWhatsAppClick = () => {
-    window.open(brandInfo.whatsappLink, '_blank');
-  };
-
-  const handleInstagramClick = () => {
-    window.open(brandInfo.instagramLink, '_blank');
+    window.open(`https://wa.me/917906759188?text=${encodeURIComponent('Hi! I have a question about The Sugar Story.')}`, '_blank');
   };
 
   return (
     <>
       <button 
         onClick={handleWhatsAppClick}
-        className="floating-whatsapp animate-pulse-slow"
-        aria-label="Order on WhatsApp"
+        className="floating-whatsapp"
+        aria-label="WhatsApp Enquiry"
+        title="Enquiries Only"
       >
         <MessageCircle size={28} />
       </button>
-      <button 
-        onClick={handleInstagramClick}
-        className="floating-instagram"
-        aria-label="Follow on Instagram"
+      <Link 
+        to="/shop"
+        className="fixed bottom-6 left-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full text-white font-medium shadow-lg hover:scale-105 transition-transform"
+        style={{ background: 'linear-gradient(135deg, var(--caramel), var(--caramel-dark))' }}
+        aria-label="Shop Now"
       >
-        <Instagram size={28} />
-      </button>
+        <ShoppingBag size={20} /> Order
+      </Link>
     </>
   );
 };
