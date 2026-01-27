@@ -179,7 +179,7 @@ export const menuCategories = {
     title: "Cookies Menu",
     emoji: "🍪",
     image: "https://images.unsplash.com/photo-1657875857196-433c94fc9666?w=300&q=80",
-    note: "250g Each – Premium Quality | Made with premium ingredients • Pure desi ghee & 100% butter • Eggless | Minimum Order: 250g per flavour",
+    note: "200g Each – Premium Quality | Made with premium ingredients • Pure desi ghee & 100% butter • Eggless | Minimum Order: 200g per flavour",
     items: [
       { name: "Salted Cookies", price: 200, icon: "🧂" },
       { name: "Coconut Cookies", price: 220, icon: "🥥" },
