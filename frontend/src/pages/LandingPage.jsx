@@ -367,24 +367,24 @@ const BestSellersSection = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   
                   {/* Quick Order Button on Hover */}
-                  <button 
-                    onClick={() => handleWhatsAppOrder(product.name)}
-                    className="absolute bottom-4 left-4 right-4 btn-whatsapp justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                  <Link 
+                    to="/shop"
+                    className="absolute bottom-4 left-4 right-4 btn-primary justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                   >
-                    <MessageCircle size={16} /> Quick Order
-                  </button>
+                    <ShoppingBag size={16} /> Shop Now
+                  </Link>
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
                   <h4 className="mb-1 text-lg" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>{product.name}</h4>
                   <p className="text-sm mb-3 flex-1" style={{ color: 'var(--text-muted)' }}>{product.description}</p>
                   <div className="flex items-center justify-between">
                     <p className="price text-xl font-bold">Starting ₹{product.price}</p>
-                    <button 
-                      onClick={() => handleWhatsAppOrder(product.name)}
+                    <Link 
+                      to="/shop"
                       className="lg:hidden btn-primary text-sm py-2 px-4"
                     >
                       Order
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
