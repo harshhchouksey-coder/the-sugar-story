@@ -423,6 +423,10 @@ async def get_all_orders(
         query["order_status"] = status
     
     orders = await db.orders.find(query).sort("created_at", -1).to_list(100)
+    # Exclude MongoDB _id field to avoid serialization issues
+    for order in orders:
+        if '_id' in order:
+            del order['_id']
     return {"orders": orders}
 
 @api_router.put("/admin/orders/{order_id}/status")
