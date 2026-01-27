@@ -448,6 +448,10 @@ async def update_order_status(
 @api_router.get("/admin/products")
 async def get_admin_products(admin: dict = Depends(get_current_admin)):
     products = await db.products.find().to_list(200)
+    # Exclude MongoDB _id field to avoid serialization issues
+    for product in products:
+        if '_id' in product:
+            del product['_id']
     return {"products": products}
 
 @api_router.post("/admin/products")
