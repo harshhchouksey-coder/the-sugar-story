@@ -20,7 +20,7 @@ function App() {
               "@context": "https://schema.org",
               "@type": "Bakery",
               "name": "The Sugar Story",
-              "description": "Premium homemade bakery in Bhopal offering jar cakes, brownies, cheesecakes, cookies, donuts and custom theme cakes. Crafted by an Ex-Taj Chef.",
+              "description": "Premium homemade bakery in Bhopal offering jar cakes, brownies, cheesecakes, cookies, donuts and custom theme cakes. Crafted with expertise by an Ex Taj Chef.",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Bhopal",
