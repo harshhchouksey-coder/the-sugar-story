@@ -250,7 +250,6 @@ export const faqs = [
 
 export const navLinks = [
   { name: "Home", href: "#home" },
-  { name: "Valentine Hampers", href: "#valentine" },
   { name: "Menu", href: "#menu" },
   { name: "Cakes", href: "#cakes" },
   { name: "Cheesecakes", href: "#cheesecakes" },
@@ -264,6 +263,6 @@ export const instagramPosts = [
   { id: 2, image: "https://images.unsplash.com/photo-1571622840901-92ae138bd36e?w=300&q=80", alt: "Custom theme cake in Bhopal" },
   { id: 3, image: "https://images.unsplash.com/photo-1642423927418-fdac74328f85?w=300&q=80", alt: "Chocolate brownie in Bhopal" },
   { id: 4, image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=300&q=80", alt: "Cheesecake delivery in Bhopal" },
-  { id: 5, image: "https://images.pexels.com/photos/20097303/pexels-photo-20097303.jpeg?w=300&q=80", alt: "Valentine hamper in Bhopal" },
+  { id: 5, image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=300&q=80", alt: "Delicious muffins in Bhopal" },
   { id: 6, image: "https://images.unsplash.com/photo-1657875857196-433c94fc9666?w=300&q=80", alt: "Premium cookies in Bhopal" }
 ];
