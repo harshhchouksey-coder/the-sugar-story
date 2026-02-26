@@ -136,8 +136,8 @@ class TestCartAndCheckout:
             "total": product["price"] + 100
         }
         
-        response = requests.post(f"{BASE_URL}/api/orders", json=order_data)
-        assert response.status_code == 200
+        response = requests.post(f"{BASE_URL}/api/orders/create", json=order_data)
+        assert response.status_code == 200, f"Order creation failed: {response.text}"
         
         data = response.json()
         assert "order_id" in data
@@ -222,7 +222,10 @@ class TestAdminAuth:
         response = requests.get(f"{BASE_URL}/api/admin/orders", headers=headers)
         assert response.status_code == 200
         
-        orders = response.json()
+        data = response.json()
+        # Admin orders endpoint returns {"orders": [...]}
+        assert "orders" in data, f"Expected 'orders' key in response: {data}"
+        orders = data["orders"]
         assert isinstance(orders, list)
         print(f"✓ Admin can access orders: {len(orders)} orders found")
     
@@ -241,7 +244,10 @@ class TestAdminAuth:
         response = requests.get(f"{BASE_URL}/api/admin/products", headers=headers)
         assert response.status_code == 200
         
-        products = response.json()
+        data = response.json()
+        # Admin products endpoint returns {"products": [...]}
+        assert "products" in data, f"Expected 'products' key in response: {data}"
+        products = data["products"]
         assert isinstance(products, list)
         assert len(products) == 68
         print(f"✓ Admin can access products: {len(products)} products")
