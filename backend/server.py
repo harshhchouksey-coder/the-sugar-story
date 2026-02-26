@@ -31,7 +31,9 @@ razorpay_client = razorpay.Client(
 )
 
 # JWT Config
-SECRET_KEY = os.environ.get('JWT_SECRET', 'thesugarstory-secret-key-2025')
+SECRET_KEY = os.environ.get('JWT_SECRET')
+if not SECRET_KEY:
+    SECRET_KEY = os.urandom(32).hex()  # Generate random key if not set (dev only)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_HOURS = 24
 
@@ -139,7 +141,6 @@ class CustomCakeEnquiry(BaseModel):
     flavor: str = ""
     message: str = ""
     status: str = "pending"  # pending, contacted, quoted, confirmed, rejected
-    created_at: datetime = Field(default_factory=datetime.utcnow)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
 class OrderStatusUpdate(BaseModel):
@@ -572,7 +573,7 @@ async def startup_event():
     existing_admin = await db.admins.find_one({"email": admin_email})
     
     if not existing_admin:
-        default_password = "SugarStory@2025"
+        default_password = os.environ.get('ADMIN_DEFAULT_PASSWORD', 'ChangeMe@2025')
         admin = {
             "id": str(uuid.uuid4()),
             "email": admin_email,
