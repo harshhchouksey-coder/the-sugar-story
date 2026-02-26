@@ -410,7 +410,6 @@ export default function LandingPage() {
     <div className="min-h-screen">
       <Header />
       <HeroSection />
-      <ValentineSection />
       <BestSellersSection />
       <MenuSection />
       <CakesSection />
