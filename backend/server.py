@@ -43,6 +43,12 @@ security = HTTPBearer()
 # Create the main app
 app = FastAPI(title="The Sugar Story API")
 
+# Root level health check for Kubernetes
+@app.get("/health")
+async def root_health_check():
+    """Root level health check for Kubernetes deployment"""
+    return {"status": "healthy", "timestamp": datetime.utcnow().isoformat()}
+
 # Create router with /api prefix
 api_router = APIRouter(prefix="/api")
 
