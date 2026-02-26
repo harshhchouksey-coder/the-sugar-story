@@ -39,60 +39,6 @@ export const trustBadges = [
   { icon: "Gift", text: "Perfect for Gifting" }
 ];
 
-export const valentineHampers = [
-  {
-    id: 1,
-    name: "Mini Love Hamper",
-    price: 499,
-    badge: "Valentine Offer",
-    image: "https://images.pexels.com/photos/20097303/pexels-photo-20097303.jpeg?w=400&q=80",
-    items: [
-      "2 Dessert Jars (Any Flavour)",
-      "2 Muffins",
-      "1 Greeting Note"
-    ]
-  },
-  {
-    id: 2,
-    name: "Sweetheart Hamper",
-    price: 799,
-    badge: "Best Seller",
-    image: "https://images.pexels.com/photos/3553703/pexels-photo-3553703.jpeg?w=400&q=80",
-    items: [
-      "4 Dessert Jars",
-      "250g Cookies (Any Flavour)",
-      "Gift Packaging"
-    ]
-  },
-  {
-    id: 3,
-    name: "Couple Special Hamper",
-    price: 1199,
-    badge: "Valentine Offer",
-    image: "https://images.unsplash.com/photo-1571622840901-92ae138bd36e?w=400&q=80",
-    items: [
-      "1 Bento Cake",
-      "1 Jar Cake / Glass Dessert (Any Flavour)",
-      "1 Chocolate Box",
-      "Small Rose Bouquet"
-    ]
-  },
-  {
-    id: 4,
-    name: "Luxury Valentine Hamper",
-    price: 1999,
-    badge: "Premium",
-    image: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?w=400&q=80",
-    items: [
-      "Half Kg Cheesecake",
-      "1 Chocolate Box",
-      "1 Muffin (Any Flavour)",
-      "1 Special Note for Someone",
-      "Small Rose Bouquet"
-    ]
-  }
-];
-
 export const bestSellers = [
   { id: 1, name: "Lotus Biscoff Jar", price: 190, description: "Rich caramel layers with premium biscoff", image: "https://images.unsplash.com/photo-1629980173150-90bb43d8ac50?w=500&q=80" },
   { id: 2, name: "Red Velvet Jar", price: 190, description: "Classic red velvet with cream cheese", image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=500&q=80" },
