@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, ChefHat, Cake, Gift, Instagram, MapPin, MessageCircle, ArrowRight, Check, Heart, Sparkles, Star, ShoppingBag } from 'lucide-react';
-import { brandInfo, trustBadges, navLinks, valentineHampers, bestSellers, images } from '../data/mock';
+import { brandInfo, trustBadges, navLinks, bestSellers, images } from '../data/mock';
 import { MenuSection, CakesSection, CheesecakesSection, OffersSection, CustomOrdersSection, OrderSection, InstagramSection, TestimonialsSection, FAQSection, ContactSection, Footer, FloatingButtons } from './Sections';
 
 const iconMap = {
