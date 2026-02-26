@@ -24,8 +24,6 @@ export const images = {
   cheesecake3: "https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=600&q=80",
   themeCake1: "https://images.unsplash.com/photo-1571622840901-92ae138bd36e?w=600&q=80",
   themeCake2: "https://images.unsplash.com/photo-1693059740560-21151639561f?w=600&q=80",
-  valentine1: "https://images.pexels.com/photos/20097303/pexels-photo-20097303.jpeg?w=600&q=80",
-  valentine2: "https://images.pexels.com/photos/3553703/pexels-photo-3553703.jpeg?w=600&q=80",
   cookies: "https://images.unsplash.com/photo-1657875857196-433c94fc9666?w=600&q=80",
   bakeryDisplay: "https://images.unsplash.com/photo-1671217422018-f6a8d8086b63?w=800&q=80",
   redVelvet: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=600&q=80",
