@@ -80,32 +80,6 @@
   background: linear-gradient(180deg, transparent 60%, rgba(45, 31, 23, 0.1) 100%);
 }
 
-/* Valentine Hamper Card */
-.hamper-card {
-  background: white;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
-  position: relative;
-  border: 1px solid rgba(212, 165, 116, 0.2);
-}
-
-.hamper-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--rose-gold), var(--gold), var(--caramel));
-}
-
-.hamper-card:hover {
-  transform: translateY(-16px);
-  box-shadow: var(--shadow-xl);
-}
-
 /* Menu Category Card */
 .menu-category {
   background: white;
