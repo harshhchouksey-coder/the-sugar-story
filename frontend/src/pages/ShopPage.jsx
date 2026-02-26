@@ -16,8 +16,7 @@ const CATEGORY_ORDER = [
   'Donuts',
   'Cookies',
   'Cakes',
-  'Cheesecakes',
-  'Valentine Hampers'
+  'Cheesecakes'
 ];
 
 export default function ShopPage() {
