@@ -51,7 +51,7 @@ function App() {
       <Helmet>
         <title>The Sugar Story | Best Online Bakery in Bhopal for Cakes & Desserts</title>
         <meta name="description" content="Order cakes, jar desserts, brownies, cookies & cheesecakes online in Bhopal. Premium homemade bakery by Ex-Taj Chef. Secure payments, free delivery on orders above ₹1000." />
-        <meta name="keywords" content="online bakery in bhopal, best bakery in bhopal, cake delivery bhopal, order desserts online bhopal, jar cakes bhopal, custom cakes bhopal, brownies bhopal, cheesecakes bhopal, birthday cakes bhopal, theme cakes bhopal, premium bakery bhopal, homemade desserts bhopal, valentine cakes bhopal, gift hampers bhopal" />
+        <meta name="keywords" content="online bakery in bhopal, best bakery in bhopal, cake delivery bhopal, order desserts online bhopal, jar cakes bhopal, custom cakes bhopal, brownies bhopal, cheesecakes bhopal, birthday cakes bhopal, theme cakes bhopal, premium bakery bhopal, homemade desserts bhopal, gift hampers bhopal" />
         <meta property="og:title" content="The Sugar Story | Premium Online Bakery in Bhopal" />
         <meta property="og:description" content="Order premium homemade desserts online. Crafted with expertise by Ex Taj Chef. Secure payment & scheduled delivery across Bhopal. Free delivery on orders above ₹1000!" />
         <meta property="og:type" content="website" />
@@ -99,8 +99,7 @@ function App() {
                   {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Brownies"}},
                   {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cheesecakes"}},
                   {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cookies"}},
-                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Custom Cakes"}},
-                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Valentine Hampers"}}
+                  {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Custom Cakes"}}
                 ]
               }
             }
