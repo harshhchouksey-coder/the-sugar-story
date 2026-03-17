@@ -551,13 +551,61 @@ async def get_dashboard(admin: dict = Depends(get_current_admin)):
         "payment_status": "paid"
     })
     
+    # Custom cake enquiries count
+    pending_enquiries = await db.custom_cake_enquiries.count_documents({"status": "pending"})
+    total_enquiries = await db.custom_cake_enquiries.count_documents({})
+    
     return {
         "total_orders": total_orders,
         "paid_orders": paid_orders,
         "new_orders": new_orders,
         "today_orders": today_orders,
-        "total_revenue": total_revenue
+        "total_revenue": total_revenue,
+        "pending_enquiries": pending_enquiries,
+        "total_enquiries": total_enquiries
     }
+
+# Custom Cake Enquiries Admin Endpoints
+@api_router.get("/admin/enquiries")
+async def get_enquiries(
+    admin: dict = Depends(get_current_admin),
+    status: str = None,
+    limit: int = 100
+):
+    """Get all custom cake enquiries"""
+    query = {}
+    if status:
+        query["status"] = status
+    
+    enquiries = await db.custom_cake_enquiries.find(
+        query, 
+        {"_id": 0}
+    ).sort("created_at", -1).limit(limit).to_list(limit)
+    
+    return {"enquiries": enquiries, "total": len(enquiries)}
+
+@api_router.put("/admin/enquiries/{enquiry_id}/status")
+async def update_enquiry_status(
+    enquiry_id: str,
+    status_update: dict,
+    admin: dict = Depends(get_current_admin)
+):
+    """Update enquiry status: pending, contacted, quoted, confirmed, rejected"""
+    valid_statuses = ["pending", "contacted", "quoted", "confirmed", "rejected"]
+    new_status = status_update.get("status")
+    
+    if new_status not in valid_statuses:
+        raise HTTPException(status_code=400, detail=f"Invalid status. Must be one of: {valid_statuses}")
+    
+    result = await db.custom_cake_enquiries.update_one(
+        {"id": enquiry_id},
+        {"$set": {"status": new_status, "updated_at": datetime.utcnow()}}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Enquiry not found")
+    
+    return {"success": True, "message": f"Enquiry status updated to {new_status}"}
 
 # Include router
 app.include_router(api_router)
