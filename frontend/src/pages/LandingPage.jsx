@@ -137,73 +137,83 @@ const Header = () => {
 // Hero Section with Premium Design
 const HeroSection = () => {
   return (
-    <section id="home" className="hero-section pt-20 lg:pt-24 relative overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: `url(${images.hero})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#FDF8F3] via-[#F5EDE3] to-[#E8DDD1]" style={{ opacity: 0.95 }} />
+    <>
+      {/* Offer Banner */}
+      <div className="offer-banner fixed top-0 left-0 right-0 z-[1001]">
+        🎉 <span className="font-semibold">10% OFF</span> on your first order! Use code: <span className="font-bold">SWEET10</span>
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-20 right-10 w-72 h-72 rounded-full bg-gradient-to-br from-[#D4A574]/20 to-transparent blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full bg-gradient-to-tr from-[#E8B4A4]/20 to-transparent blur-3xl" />
       
-      <div className="section-padding container-max relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="text-center lg:text-left">
-            <div className="animate-fadeInUp">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6" 
-                style={{ background: 'linear-gradient(135deg, #C4956A, #D4A574)', color: 'white' }}>
-                <Sparkles size={16} />
-                Premium Bakery in Bhopal
-              </span>
-              
-              <h1 className="mb-6 leading-tight" style={{ color: 'var(--chocolate)' }}>
-                Premium Homemade 
-                <span className="block" style={{ background: 'linear-gradient(135deg, #C4956A, #A67B5B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                  Desserts in Bhopal
+      <section id="home" className="hero-section pt-28 md:pt-24 lg:pt-28 relative overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: `url(${images.hero})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#FDF8F3] via-[#F5EDE3] to-[#E8DDD1]" style={{ opacity: 0.95 }} />
+        </div>
+
+        {/* Decorative Elements - Hidden on mobile for performance */}
+        <div className="hidden md:block absolute top-20 right-10 w-72 h-72 rounded-full bg-gradient-to-br from-[#D4A574]/20 to-transparent blur-3xl" />
+        <div className="hidden md:block absolute bottom-20 left-10 w-96 h-96 rounded-full bg-gradient-to-tr from-[#E8B4A4]/20 to-transparent blur-3xl" />
+        
+        <div className="section-padding container-max relative z-10">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="text-center lg:text-left">
+              <div className="animate-fadeInUp">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium mb-4 md:mb-6" 
+                  style={{ background: 'linear-gradient(135deg, #C4956A, #D4A574)', color: 'white' }}>
+                  <Sparkles size={14} className="md:w-4 md:h-4" />
+                  Premium Bakery in Bhopal
                 </span>
-              </h1>
-              
-              <p className="text-lg lg:text-xl mb-8 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {brandInfo.subTagline}
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
-                <Link 
-                  to="/shop" 
-                  className="btn-primary text-lg px-8 shadow-lg shadow-[#C4956A]/30 hover:shadow-[#C4956A]/50"
-                  data-testid="hero-shop-now-btn"
-                >
-                  <ShoppingBag size={20} /> Shop Now
-                </Link>
-                <a href="#menu" className="btn-secondary text-lg px-8 border-2 border-[#C4956A] hover:bg-[#C4956A]/10 rounded-full flex items-center gap-2 justify-center font-medium transition-all" style={{ color: 'var(--chocolate)' }}>
-                  View Menu <ArrowRight size={20} />
-                </a>
+                
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-4 md:mb-6 leading-tight font-serif" style={{ color: 'var(--chocolate)' }}>
+                  Premium Homemade 
+                  <span className="block" style={{ background: 'linear-gradient(135deg, #C4956A, #A67B5B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                    Desserts in Bhopal
+                  </span>
+                </h1>
+                
+                <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0" style={{ color: 'var(--text-secondary)' }}>
+                  {brandInfo.subTagline}
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center lg:justify-start mb-6 md:mb-10">
+                  <Link 
+                    to="/shop" 
+                    className="btn-primary text-base md:text-lg px-6 md:px-8 shadow-lg shadow-[#C4956A]/30 hover:shadow-[#C4956A]/50 active:scale-95 transition-transform"
+                    data-testid="hero-shop-now-btn"
+                  >
+                    <ShoppingBag size={18} /> Order Now
+                  </Link>
+                  <a href="#menu" className="btn-secondary text-base md:text-lg px-6 md:px-8 border-2 border-[#C4956A] hover:bg-[#C4956A]/10 rounded-full flex items-center gap-2 justify-center font-medium transition-all" style={{ color: 'var(--chocolate)' }}>
+                    View Menu <ArrowRight size={18} />
+                  </a>
+                </div>
+                
+                {/* Delivery Highlights - Mobile optimized */}
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2 md:gap-3 mb-4 md:mb-6">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white/80 rounded-full shadow-sm">
+                    <span className="text-green-500">✓</span>
+                    <span className="text-xs md:text-sm font-medium" style={{ color: 'var(--chocolate)' }}>Fresh Baked Daily</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white/80 rounded-full shadow-sm">
+                    <span className="text-green-500">✓</span>
+                    <span className="text-xs md:text-sm font-medium" style={{ color: 'var(--chocolate)' }}>Free Delivery ₹1000+</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white/80 rounded-full shadow-sm">
+                    <span className="text-green-500">✓</span>
+                    <span className="text-xs md:text-sm font-medium" style={{ color: 'var(--chocolate)' }}>100% Eggless Options</span>
+                  </div>
+                </div>
+                
+                <p className="flex items-center justify-center lg:justify-start gap-2 text-xs md:text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
+                  <MapPin size={14} style={{ color: 'var(--caramel)' }} />
+                  {brandInfo.deliveryNote}
+                </p>
               </div>
-              
-              <div className="flex flex-wrap justify-center lg:justify-start gap-3 mb-6">
-                {trustBadges.map((badge, index) => {
-                  const IconComponent = iconMap[badge.icon];
-                  return (
-                    <div key={index} className="trust-badge backdrop-blur-sm" style={{ background: 'rgba(255,255,255,0.8)' }}>
-                      {IconComponent && <IconComponent size={18} />}
-                      <span className="font-medium">{badge.text}</span>
-                    </div>
-                  );
-                })}
-              </div>
-              
-              <p className="flex items-center justify-center lg:justify-start gap-2 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-                <MapPin size={16} style={{ color: 'var(--caramel)' }} />
-                {brandInfo.deliveryNote}
-              </p>
             </div>
-          </div>
 
           {/* Right - Hero Image */}
           <div className="relative hidden lg:block">
