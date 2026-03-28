@@ -12,46 +12,44 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 ## Core Requirements
 
 ### Product Catalog
-- ✅ 68 products across 8 categories
-- ✅ Categories: Jar Cakes, Brownies, Tea Cakes, Muffins, Donuts, Cookies, Cakes, Cheesecakes
-- ✅ Product details: name, price, description, image, weight, min quantity
-- ✅ Valentine Hampers REMOVED per user request
-
-### E-Commerce Flow (Standard)
-- ✅ Landing Page → Shop → Product Detail → Cart → Checkout → Payment → Order Confirmation
-- ✅ Product Detail Pages with Buy Now & Add to Cart
-- ✅ NO WhatsApp ordering anywhere - website only
+- 68 products across 8 categories (grouped to 54 display items after merging cake weight variants)
+- Categories: Jar Cakes, Brownies, Tea Cakes, Muffins, Donuts, Cookies, Cakes, Cheesecakes
+- Product details: name, price, description, image, weight, min quantity
 
 ### Product Ordering Logic
 **A) Regular Products (Direct Order):**
-- Jar Cakes, Brownies, Tea Cakes, Muffins, Donuts, Cookies, Cheesecakes
-- Standard e-commerce flow: Add to Cart → Checkout → Pay
+- Jar Cakes, Brownies, Tea Cakes, Muffins, Donuts, Cookies
+- Standard e-commerce flow: Add to Cart -> Checkout -> Pay
+- No weight selector, just "Add to Cart"
 
-**B) Custom/Theme Cakes (Enquiry Flow):**
+**B) Cakes & Cheesecakes (Weight Selection):**
+- Weight selector: ½ Kg (default), 1 Kg
+- Price updates instantly on weight change
+- Each weight variant is a separate DB product, merged in UI for clean UX
+
+**C) Custom/Theme Cakes (Enquiry Flow):**
 - Separate enquiry form at /custom-cake
-- Fields: Name, Phone, Occasion, Date, Weight, Flavor, Message
-- Admin contacts customer with quote → sends payment link
+- Shows "Get Quote" button with "CUSTOM" badge
 
 ### Cart & Checkout
-- ✅ Sticky cart icon with item count
-- ✅ Slide-out cart drawer with product details
-- ✅ Quantity adjustment (+/-)
-- ✅ Delivery charge logic: ₹100 under ₹1000, FREE above ₹1000
-- ✅ No same-day delivery - next day or future dates only
+- Sticky cart icon with item count
+- Slide-out cart drawer with product details and weight info
+- Cart stores weight per item, displays in pink text
+- Delivery charge: ₹100 under ₹1000, FREE above ₹1000
+- Cart persists via localStorage
 
 ### Payment
-- ✅ Razorpay integration (LIVE keys)
-- ✅ Supports: UPI, Card, Net Banking
-- ✅ No Cash on Delivery (COD)
+- Razorpay integration (LIVE keys)
+- Supports: UPI, Card, Net Banking
+- No Cash on Delivery
 
 ### Admin Panel
-- ✅ Secure login (JWT authentication)
-- ✅ Dashboard with stats
-- ✅ Order management with status updates
+- Secure login (JWT authentication)
+- Dashboard with stats, order management, enquiry management
+- Custom cake enquiries tab
 
-### WhatsApp Policy
-- ❌ NO WhatsApp ordering
-- ✅ WhatsApp for ENQUIRIES ONLY (clearly labeled)
+### Tracking
+- Meta Pixel integration (ID: 2336772473466799)
 
 ## Implemented Features
 
@@ -63,32 +61,29 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 - [x] Payment verification endpoint
 - [x] Admin authentication (JWT)
 - [x] Custom cake enquiry endpoint
-- [x] Default admin user creation on startup
+- [x] Health check endpoint (Kubernetes)
 
 ### Frontend
-- [x] Landing page with hero section, menu, best sellers
-- [x] **"Shop Now"** buttons throughout (NO WhatsApp order)
-- [x] Shop page with product grid and category filtering
-- [x] **Product Detail Page** with Buy Now & Add to Cart
-- [x] **Custom Cake Enquiry Page** at /custom-cake
-- [x] Cart context for global state management
-- [x] Cart drawer component with delivery calculations
-- [x] Checkout page with form validation
-- [x] Delivery date picker (no same-day delivery)
+- [x] Landing page with hero, menu, best sellers
+- [x] Shop page with category filtering and product grid
+- [x] **Weight selectors** for Cakes/Cheesecakes (½ Kg, 1 Kg) with instant price update
+- [x] **Product type labels**: CAKE (pink), JAR DESSERT (amber), category-based labels
+- [x] **Prominent green "Add to Cart" buttons** (#2D6A4F gradient)
+- [x] Theme Cake "Get Quote" with CUSTOM badge
+- [x] Cart drawer with weight info display
+- [x] Checkout with weight in order summary
+- [x] Product Detail Page
+- [x] Custom Cake Enquiry Page
 - [x] Order success page
-- [x] Admin login and dashboard
-- [x] Responsive mobile design
-- [x] Valentine section REMOVED
-
-### SEO
-- [x] Enhanced meta tags with local Bhopal keywords
-- [x] Page-specific SEO for Shop page
-- [x] JSON-LD structured data
-- [x] Open Graph and Twitter cards
+- [x] Admin dashboard (orders + enquiries)
+- [x] Mobile-first responsive design
+- [x] Meta Pixel tracking
+- [x] No Emergent branding
 
 ## API Endpoints
 
 ### Public
+- `GET /health` - Kubernetes health check
 - `GET /api/products` - List all products
 - `GET /api/products/{id}` - Get single product
 - `GET /api/categories` - List categories
@@ -102,52 +97,23 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 - `GET /api/admin/dashboard` - Dashboard stats
 - `GET /api/admin/orders` - List all orders
 - `PUT /api/admin/orders/{id}/status` - Update order status
+- `GET /api/admin/enquiries` - List enquiries
+- `PUT /api/admin/enquiries/{id}/status` - Update enquiry status
 
 ## Credentials
 - **Admin Email:** admin@thesugarstory.co.in
 - **Admin Password:** SugarStory@2025
 - **Razorpay:** LIVE keys configured
 
-## File Structure
-```
-/app
-├── backend/
-│   ├── server.py          # Main FastAPI application
-│   ├── seed_products.py   # Database seeding script
-│   └── .env               # Environment variables
-└── frontend/
-    ├── src/
-    │   ├── components/
-    │   │   ├── CartDrawer.jsx
-    │   │   └── ShopHeader.jsx
-    │   ├── context/
-    │   │   ├── CartContext.js
-    │   │   └── AuthContext.js
-    │   ├── pages/
-    │   │   ├── LandingPage.jsx
-    │   │   ├── ShopPage.jsx
-    │   │   ├── ProductDetailPage.jsx
-    │   │   ├── CustomCakeEnquiryPage.jsx
-    │   │   ├── CheckoutPage.jsx
-    │   │   ├── OrderSuccessPage.jsx
-    │   │   ├── Sections.jsx
-    │   │   └── admin/
-    │   │       ├── AdminLoginPage.jsx
-    │   │       └── AdminDashboardPage.jsx
-    │   └── App.js
-    └── .env
-```
-
 ## Upcoming Tasks (Priority Order)
 
-### P1 - Post-Launch
-- [ ] Email notifications (Resend) when user provides API key
-- [ ] Admin: Add/Edit/Delete products
-- [ ] Admin: View custom cake enquiries
+### P1 - Email Notifications
+- [ ] Integrate Resend for order alert emails to orders@thesugarstory.co.in
 
 ### P2 - Enhancements
+- [ ] Cart persistence improvements
+- [ ] Admin: Add/Edit/Delete products with price updates
 - [ ] Instagram feed integration
-- [ ] Meta Pixel integration
 - [ ] PageSpeed optimization
 
 ### P3 - Future
@@ -159,24 +125,17 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 - Delivery restricted to Bhopal only
 - No same-day delivery
 - No Cash on Delivery
-- Email notifications not implemented (manual monitoring via admin panel)
+- Email notifications not yet implemented
 
 ## Change Log
 - **Jan 2025**: Initial e-commerce build
-- **Feb 2025**: Complete e-commerce rebuild
-  - Removed ALL WhatsApp ordering
-  - Added Product Detail Pages
-  - Added Custom Cake Enquiry form
-  - Removed Valentine Hampers section completely
-  - Standard e-commerce UX throughout
-  - All tests passing (15/15 backend, 100% frontend)
-- **Mar 2025**: UI/UX Enhancement & Mobile Optimization
-  - **Removed all Emergent branding** from code and HTML
-  - **Mobile-first responsive design** with optimized touch targets
-  - **Offer banner** at top (10% OFF promo code)
-  - **Bestseller badges** on popular products
-  - **"Few Left!" badges** for urgency
-  - **Delivery highlights** (Fresh Baked Daily, Free Delivery ₹1000+, Eggless Options)
-  - **Improved typography** and spacing for mobile
-  - **Premium color palette** (cream, soft brown, pastel pink)
-  - **Lightweight CSS** optimizations for fast loading
+- **Feb 2025**: Complete e-commerce rebuild (removed WhatsApp ordering, added product detail pages, custom cake enquiry)
+- **Mar 2025**: UI/UX Enhancement (mobile optimization, offer banner, bestseller badges, Emergent branding removed, Meta Pixel added)
+- **Mar 28, 2025**: Weight Selector & Product Logic Update
+  - Grouped Cakes/Cheesecakes weight variants into single cards with ½ Kg / 1 Kg selector
+  - Default weight: ½ Kg, price updates instantly on selection
+  - Added product type labels (CAKE, JAR DESSERT, etc.)
+  - Green "Add to Cart" buttons for prominence
+  - Cart now stores and displays weight info
+  - Checkout includes weight in order summary
+  - All tests passing: 14/14 backend, 100% frontend (iteration_3)
