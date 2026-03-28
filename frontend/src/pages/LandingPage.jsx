@@ -385,13 +385,13 @@ const BestSellersSection = () => {
                 </div>
                 
                 {/* Add to Cart Button */}
-                <button
-                  onClick={() => handleAddToCart(product)}
-                  className="w-full py-3 text-sm font-semibold text-white rounded-xl active:scale-95 transition-transform"
+                <Link
+                  to="/shop"
+                  className="w-full py-2.5 md:py-3 text-sm font-semibold text-white rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform"
                   style={{ background: 'linear-gradient(135deg, var(--caramel), var(--caramel-dark))' }}
                 >
-                  Add to Cart
-                </button>
+                  <ShoppingBag size={16} /> Add to Cart
+                </Link>
               </div>
             </div>
           ))}
