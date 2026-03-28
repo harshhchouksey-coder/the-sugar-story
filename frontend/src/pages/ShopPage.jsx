@@ -79,7 +79,7 @@ export default function ShopPage() {
     });
 
     Object.values(cakeGroups).forEach(group => {
-      const defaultVariant = group.variants['0.5'] || Object.values(group.variants)[0];
+      const defaultVariant = group.variants['1'] || group.variants['0.5'] || Object.values(group.variants)[0];
       if (!defaultVariant) return;
       result.push({
         id: `cake_group_${group.baseName.replace(/\s+/g, '_').toLowerCase()}`,
@@ -322,7 +322,7 @@ export default function ShopPage() {
 }
 
 function ProductCard({ product, onAddToCart }) {
-  const [selectedWeight, setSelectedWeight] = useState('0.5');
+  const [selectedWeight, setSelectedWeight] = useState('1');
   const { items } = useCart();
 
   const isCake = !!product.isCakeGroup;

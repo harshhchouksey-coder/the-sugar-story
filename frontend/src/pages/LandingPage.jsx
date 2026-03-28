@@ -285,13 +285,15 @@ const HeroSection = () => {
 
 // Best Sellers Section - eCommerce Product Grid
 const BestSellersSection = () => {
-  const [selectedWeights, setSelectedWeights] = useState({});
+  const [selectedWeights, setSelectedWeights] = useState({}); // Default weight is 1 Kg
   
   const weightOptions = [
     { label: '0.5 Kg', value: 0.5, multiplier: 1 },
     { label: '1 Kg', value: 1, multiplier: 1.8 },
     { label: '2 Kg', value: 2, multiplier: 3.5 }
   ];
+
+  // Default weight is 1 Kg
 
   // Determine if product is a cake (needs weight selection)
   const isCakeProduct = (name) => {
@@ -301,7 +303,7 @@ const BestSellersSection = () => {
 
   const getPrice = (product) => {
     if (isCakeProduct(product.name)) {
-      const weight = selectedWeights[product.id] || 0.5;
+      const weight = selectedWeights[product.id] || 1;
       const option = weightOptions.find(w => w.value === weight);
       return Math.round(product.price * (option?.multiplier || 1));
     }
@@ -378,7 +380,7 @@ const BestSellersSection = () => {
                           key={opt.value}
                           onClick={() => setSelectedWeights({...selectedWeights, [product.id]: opt.value})}
                           className={`flex-1 py-2 text-xs font-semibold rounded-lg border-2 transition-all ${
-                            (selectedWeights[product.id] || 0.5) === opt.value
+                            (selectedWeights[product.id] || 1) === opt.value
                               ? 'border-[#C4956A] bg-[#C4956A] text-white'
                               : 'border-gray-200 text-gray-600 hover:border-gray-300'
                           }`}
