@@ -5,6 +5,7 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import asyncio
 from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr
 from typing import List, Optional
@@ -13,9 +14,7 @@ from datetime import datetime, timedelta
 import razorpay
 import bcrypt
 from jose import jwt, JWTError
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+import resend
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -39,6 +38,11 @@ ACCESS_TOKEN_EXPIRE_HOURS = 24
 
 # Security
 security = HTTPBearer()
+
+# Resend email config
+resend.api_key = os.environ.get('RESEND_API_KEY')
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+ORDER_NOTIFICATION_EMAIL = os.environ.get('ORDER_NOTIFICATION_EMAIL', 'orders@thesugarstory.co.in')
 
 # Create the main app
 app = FastAPI(title="The Sugar Story API")
@@ -199,67 +203,129 @@ def calculate_delivery_charge(subtotal: float) -> float:
     return 0 if subtotal >= threshold else charge
 
 async def send_order_notification_email(order: dict):
-    """Send order notification email"""
+    """Send order notification email via Resend"""
     try:
-        notification_email = os.environ.get('ORDER_NOTIFICATION_EMAIL', 'orders@thesugarstory.co.in')
-        
-        # Build email content
+        if not resend.api_key:
+            logger.warning("RESEND_API_KEY not configured, skipping email")
+            return
+
         items_html = ""
         for item in order['items']:
-            items_html += f"<tr><td>{item['name']}</td><td>{item['quantity']}</td><td>₹{item['price']}</td></tr>"
-        
+            items_html += f"""<tr>
+                <td style="padding:10px;border-bottom:1px solid #eee;">{item['name']}</td>
+                <td style="padding:10px;border-bottom:1px solid #eee;text-align:center;">{item['quantity']}</td>
+                <td style="padding:10px;border-bottom:1px solid #eee;text-align:right;">₹{item['price']}</td>
+                <td style="padding:10px;border-bottom:1px solid #eee;text-align:right;">₹{item['price'] * item['quantity']}</td>
+            </tr>"""
+
         html_content = f"""
-        <html>
-        <body style="font-family: Arial, sans-serif; padding: 20px;">
-            <h2 style="color: #C4956A;">🎂 New Order Received!</h2>
-            <p><strong>Order Number:</strong> {order['order_number']}</p>
-            <p><strong>Order ID:</strong> {order['id']}</p>
-            
-            <h3>Customer Details:</h3>
-            <p>
-                <strong>Name:</strong> {order['customer']['name']}<br>
-                <strong>Phone:</strong> {order['customer']['phone']}<br>
-                <strong>Email:</strong> {order['customer']['email']}<br>
-                <strong>Address:</strong> {order['customer']['address']}, {order['customer']['city']}
-            </p>
-            
-            <h3>Delivery Details:</h3>
-            <p>
-                <strong>Date:</strong> {order['delivery']['date']}<br>
-                <strong>Time Slot:</strong> {order['delivery']['time_slot']}<br>
-                <strong>Notes:</strong> {order['delivery'].get('notes', 'None')}
-            </p>
-            
-            <h3>Order Items:</h3>
-            <table border="1" cellpadding="10" style="border-collapse: collapse;">
-                <tr style="background: #C4956A; color: white;">
-                    <th>Item</th><th>Qty</th><th>Price</th>
-                </tr>
-                {items_html}
-            </table>
-            
-            <h3>Payment Summary:</h3>
-            <p>
-                <strong>Subtotal:</strong> ₹{order['subtotal']}<br>
-                <strong>Delivery:</strong> ₹{order['delivery_charge']}<br>
-                <strong>Total:</strong> ₹{order['total']}<br>
-                <strong>Payment Status:</strong> {order['payment_status'].upper()}
-            </p>
-            
-            <p style="color: #666; margin-top: 20px;">
-                — The Sugar Story Order System
-            </p>
-        </body>
-        </html>
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
+            <div style="background:linear-gradient(135deg,#C4956A,#A67B5B);padding:20px;border-radius:12px 12px 0 0;text-align:center;">
+                <h1 style="color:white;margin:0;font-size:24px;">New Order Received!</h1>
+                <p style="color:rgba(255,255,255,0.9);margin:8px 0 0;">Order #{order['order_number']}</p>
+            </div>
+
+            <div style="background:#fff;padding:24px;border:1px solid #eee;border-top:none;">
+                <h3 style="color:#5D4037;margin-top:0;">Customer Details</h3>
+                <table style="width:100%;margin-bottom:20px;">
+                    <tr><td style="padding:4px 0;color:#888;width:100px;">Name</td><td style="padding:4px 0;font-weight:600;">{order['customer']['name']}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Phone</td><td style="padding:4px 0;font-weight:600;">{order['customer']['phone']}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Email</td><td style="padding:4px 0;">{order['customer']['email']}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Address</td><td style="padding:4px 0;">{order['customer']['address']}, {order['customer']['city']}</td></tr>
+                </table>
+
+                <h3 style="color:#5D4037;">Delivery Schedule</h3>
+                <table style="width:100%;margin-bottom:20px;">
+                    <tr><td style="padding:4px 0;color:#888;width:100px;">Date</td><td style="padding:4px 0;font-weight:600;">{order['delivery']['date']}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Time Slot</td><td style="padding:4px 0;font-weight:600;">{order['delivery']['time_slot']}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Notes</td><td style="padding:4px 0;">{order['delivery'].get('notes', 'None')}</td></tr>
+                </table>
+
+                <h3 style="color:#5D4037;">Order Items</h3>
+                <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+                    <tr style="background:#C4956A;color:white;">
+                        <th style="padding:10px;text-align:left;">Item</th>
+                        <th style="padding:10px;text-align:center;">Qty</th>
+                        <th style="padding:10px;text-align:right;">Price</th>
+                        <th style="padding:10px;text-align:right;">Total</th>
+                    </tr>
+                    {items_html}
+                </table>
+
+                <div style="background:#FDF8F3;padding:16px;border-radius:8px;">
+                    <table style="width:100%;">
+                        <tr><td style="padding:4px 0;color:#888;">Subtotal</td><td style="padding:4px 0;text-align:right;">₹{order['subtotal']}</td></tr>
+                        <tr><td style="padding:4px 0;color:#888;">Delivery</td><td style="padding:4px 0;text-align:right;">₹{order['delivery_charge']}</td></tr>
+                        <tr><td style="padding:8px 0 0;font-size:18px;font-weight:700;color:#5D4037;">Total</td><td style="padding:8px 0 0;text-align:right;font-size:18px;font-weight:700;color:#C4956A;">₹{order['total']}</td></tr>
+                    </table>
+                </div>
+
+                <p style="margin-top:16px;padding:10px;background:#E8F5E9;border-radius:8px;color:#2E7D32;font-weight:600;text-align:center;">
+                    Payment Status: {order['payment_status'].upper()}
+                </p>
+            </div>
+
+            <div style="text-align:center;padding:16px;color:#999;font-size:12px;">
+                The Sugar Story Order System
+            </div>
+        </div>
         """
-        
-        logger.info(f"Order notification prepared for {notification_email}")
-        # Note: For production, integrate with an email service like SendGrid, AWS SES, etc.
-        # For now, we log the notification
-        logger.info(f"Order {order['order_number']} notification ready to send")
-        
+
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [ORDER_NOTIFICATION_EMAIL],
+            "subject": f"New Order #{order['order_number']} - ₹{order['total']}",
+            "html": html_content
+        }
+
+        email_result = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Order notification email sent for #{order['order_number']}, email_id: {email_result.get('id', 'N/A')}")
+
     except Exception as e:
-        logger.error(f"Error sending notification: {str(e)}")
+        logger.error(f"Error sending order notification email: {str(e)}")
+        # Don't raise - email failure shouldn't block order flow
+
+async def send_enquiry_notification_email(enquiry: dict):
+    """Send custom cake enquiry notification email via Resend"""
+    try:
+        if not resend.api_key:
+            logger.warning("RESEND_API_KEY not configured, skipping enquiry email")
+            return
+
+        html_content = f"""
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
+            <div style="background:linear-gradient(135deg,#E91E63,#C2185B);padding:20px;border-radius:12px 12px 0 0;text-align:center;">
+                <h1 style="color:white;margin:0;font-size:24px;">New Custom Cake Enquiry</h1>
+            </div>
+            <div style="background:#fff;padding:24px;border:1px solid #eee;border-top:none;">
+                <table style="width:100%;">
+                    <tr><td style="padding:8px 0;color:#888;width:120px;">Name</td><td style="padding:8px 0;font-weight:600;">{enquiry.get('name', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Phone</td><td style="padding:8px 0;font-weight:600;">{enquiry.get('phone', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Occasion</td><td style="padding:8px 0;">{enquiry.get('occasion', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Delivery Date</td><td style="padding:8px 0;font-weight:600;">{enquiry.get('delivery_date', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Weight</td><td style="padding:8px 0;">{enquiry.get('weight', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Flavor</td><td style="padding:8px 0;">{enquiry.get('flavor', 'N/A')}</td></tr>
+                    <tr><td style="padding:8px 0;color:#888;">Message</td><td style="padding:8px 0;">{enquiry.get('message', 'None')}</td></tr>
+                </table>
+            </div>
+            <div style="text-align:center;padding:16px;color:#999;font-size:12px;">
+                The Sugar Story - Custom Cake Enquiries
+            </div>
+        </div>
+        """
+
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [ORDER_NOTIFICATION_EMAIL],
+            "subject": f"Custom Cake Enquiry - {enquiry.get('name', 'Unknown')} ({enquiry.get('occasion', '')})",
+            "html": html_content
+        }
+
+        email_result = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Enquiry notification email sent for {enquiry.get('name')}, email_id: {email_result.get('id', 'N/A')}")
+
+    except Exception as e:
+        logger.error(f"Error sending enquiry notification email: {str(e)}")
 
 # ==================== PUBLIC API ROUTES ====================
 
@@ -315,6 +381,10 @@ async def create_custom_cake_enquiry(enquiry: CustomCakeEnquiry):
         enquiry_dict = enquiry.dict()
         await db.custom_cake_enquiries.insert_one(enquiry_dict)
         logger.info(f"New custom cake enquiry from {enquiry.name} - {enquiry.phone}")
+
+        # Send enquiry notification email
+        asyncio.create_task(send_enquiry_notification_email(enquiry_dict))
+
         return {"success": True, "message": "Enquiry submitted successfully", "enquiry_id": enquiry.id}
     except Exception as e:
         logger.error(f"Error creating custom cake enquiry: {str(e)}")
@@ -606,6 +676,32 @@ async def update_enquiry_status(
         raise HTTPException(status_code=404, detail="Enquiry not found")
     
     return {"success": True, "message": f"Enquiry status updated to {new_status}"}
+
+@api_router.post("/admin/test-email")
+async def test_email_notification(admin: dict = Depends(get_current_admin)):
+    """Send a test email to verify Resend integration"""
+    if not resend.api_key:
+        raise HTTPException(status_code=400, detail="RESEND_API_KEY not configured")
+
+    try:
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [ORDER_NOTIFICATION_EMAIL],
+            "subject": "The Sugar Story - Test Email Notification",
+            "html": """
+            <div style="font-family:Arial,sans-serif;max-width:500px;margin:0 auto;padding:20px;text-align:center;">
+                <div style="background:linear-gradient(135deg,#C4956A,#A67B5B);padding:20px;border-radius:12px;">
+                    <h2 style="color:white;margin:0;">Email Notifications Active!</h2>
+                    <p style="color:rgba(255,255,255,0.9);margin:8px 0 0;">The Sugar Story order alerts are working.</p>
+                </div>
+            </div>
+            """
+        }
+        email_result = await asyncio.to_thread(resend.Emails.send, params)
+        return {"success": True, "message": "Test email sent", "email_id": email_result.get("id", "N/A")}
+    except Exception as e:
+        logger.error(f"Test email failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Email send failed: {str(e)}")
 
 # Include router
 app.include_router(api_router)

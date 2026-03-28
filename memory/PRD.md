@@ -7,14 +7,14 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 **Name:** The Sugar Story  
 **Type:** E-Commerce Bakery Website  
 **Tech Stack:** React (Frontend) + FastAPI (Backend) + MongoDB (Database)  
-**Payment Gateway:** Razorpay (LIVE)
+**Payment Gateway:** Razorpay (LIVE)  
+**Email Service:** Resend
 
 ## Core Requirements
 
 ### Product Catalog
 - 68 products across 8 categories (grouped to 54 display items after merging cake weight variants)
 - Categories: Jar Cakes, Brownies, Tea Cakes, Muffins, Donuts, Cookies, Cakes, Cheesecakes
-- Product details: name, price, description, image, weight, min quantity
 
 ### Product Ordering Logic
 **A) Regular Products (Direct Order):**
@@ -23,119 +23,102 @@ Transform the existing static bakery website into a full-fledged, high-conversio
 - No weight selector, just "Add to Cart"
 
 **B) Cakes & Cheesecakes (Weight Selection):**
-- Weight selector: ½ Kg (default), 1 Kg
+- Weight selector: ½ Kg, 1 Kg (default: 1 Kg)
 - Price updates instantly on weight change
-- Each weight variant is a separate DB product, merged in UI for clean UX
+- Each weight variant is a separate DB product, merged in UI
 
 **C) Custom/Theme Cakes (Enquiry Flow):**
-- Separate enquiry form at /custom-cake
-- Shows "Get Quote" button with "CUSTOM" badge
+- Enquiry form at /custom-cake, "Get Quote" button with "CUSTOM" badge
 
 ### Cart & Checkout
-- Sticky cart icon with item count
-- Slide-out cart drawer with product details and weight info
-- Cart stores weight per item, displays in pink text
+- Slide-out cart drawer with weight info display
 - Delivery charge: ₹100 under ₹1000, FREE above ₹1000
 - Cart persists via localStorage
 
 ### Payment
-- Razorpay integration (LIVE keys)
-- Supports: UPI, Card, Net Banking
+- Razorpay (LIVE keys) - UPI, Card, Net Banking
 - No Cash on Delivery
 
+### Email Notifications (Resend)
+- Order confirmation emails on payment verification
+- Custom cake enquiry notifications
+- Test email endpoint for admin
+- Currently using testing mode (emails to shalusingh121094@gmail.com)
+- Domain verification needed for orders@thesugarstory.co.in
+
 ### Admin Panel
-- Secure login (JWT authentication)
-- Dashboard with stats, order management, enquiry management
-- Custom cake enquiries tab
+- JWT authenticated dashboard with orders, enquiries, stats
+- Test email endpoint: POST /api/admin/test-email
 
 ### Tracking
-- Meta Pixel integration (ID: 2336772473466799)
+- Meta Pixel (ID: 2336772473466799)
 
 ## Implemented Features
 
 ### Backend
-- [x] FastAPI server with all e-commerce endpoints
-- [x] MongoDB integration with proper ObjectId handling
-- [x] Product CRUD operations
-- [x] Order creation with Razorpay integration
-- [x] Payment verification endpoint
-- [x] Admin authentication (JWT)
+- [x] FastAPI with all e-commerce endpoints
+- [x] MongoDB with proper ObjectId handling
+- [x] Razorpay integration (LIVE)
+- [x] Admin JWT authentication
 - [x] Custom cake enquiry endpoint
-- [x] Health check endpoint (Kubernetes)
+- [x] **Resend email notifications** (orders + enquiries)
+- [x] Health check endpoint
 
 ### Frontend
 - [x] Landing page with hero, menu, best sellers
-- [x] Shop page with category filtering and product grid
-- [x] **Weight selectors** for Cakes/Cheesecakes (½ Kg, 1 Kg) with instant price update
-- [x] **Product type labels**: CAKE (pink), JAR DESSERT (amber), category-based labels
-- [x] **Prominent green "Add to Cart" buttons** (#2D6A4F gradient)
-- [x] Theme Cake "Get Quote" with CUSTOM badge
-- [x] Cart drawer with weight info display
+- [x] Shop page with category filtering
+- [x] **Weight selectors** for Cakes/Cheesecakes (½ Kg, 1 Kg, default 1 Kg)
+- [x] **Product type labels**: CAKE (pink), JAR DESSERT (amber), etc.
+- [x] **Prominent green "Add to Cart" buttons**
+- [x] Cart drawer with weight info
 - [x] Checkout with weight in order summary
-- [x] Product Detail Page
-- [x] Custom Cake Enquiry Page
-- [x] Order success page
-- [x] Admin dashboard (orders + enquiries)
 - [x] Mobile-first responsive design
-- [x] Meta Pixel tracking
-- [x] No Emergent branding
+- [x] Meta Pixel tracking, no Emergent branding
 
 ## API Endpoints
 
 ### Public
 - `GET /health` - Kubernetes health check
-- `GET /api/products` - List all products
-- `GET /api/products/{id}` - Get single product
+- `GET /api/products` - List products
+- `GET /api/products/{id}` - Single product
 - `GET /api/categories` - List categories
-- `GET /api/delivery-settings` - Get delivery config
+- `GET /api/delivery-settings` - Delivery config
 - `POST /api/orders/create` - Create Razorpay order
-- `POST /api/orders/verify-payment` - Verify payment
-- `POST /api/custom-cake-enquiry` - Submit custom cake enquiry
+- `POST /api/orders/verify-payment` - Verify payment + send email
+- `POST /api/custom-cake-enquiry` - Submit enquiry + send email
 
 ### Admin (Protected)
 - `POST /api/admin/login` - Admin login
-- `GET /api/admin/dashboard` - Dashboard stats
-- `GET /api/admin/orders` - List all orders
+- `GET /api/admin/dashboard` - Stats
+- `GET /api/admin/orders` - Orders list
 - `PUT /api/admin/orders/{id}/status` - Update order status
-- `GET /api/admin/enquiries` - List enquiries
+- `GET /api/admin/enquiries` - Enquiries list
 - `PUT /api/admin/enquiries/{id}/status` - Update enquiry status
+- `POST /api/admin/test-email` - Test email notification
 
 ## Credentials
-- **Admin Email:** admin@thesugarstory.co.in
-- **Admin Password:** SugarStory@2025
+- **Admin:** admin@thesugarstory.co.in / SugarStory@2025
 - **Razorpay:** LIVE keys configured
+- **Resend:** API key configured (testing mode)
 
-## Upcoming Tasks (Priority Order)
+## Upcoming Tasks
 
-### P1 - Email Notifications
-- [ ] Integrate Resend for order alert emails to orders@thesugarstory.co.in
+### P1
+- [ ] Verify domain in Resend for production emails to orders@thesugarstory.co.in
 
-### P2 - Enhancements
+### P2
+- [ ] Admin product management (add/edit/delete/prices)
 - [ ] Cart persistence improvements
-- [ ] Admin: Add/Edit/Delete products with price updates
 - [ ] Instagram feed integration
-- [ ] PageSpeed optimization
 
-### P3 - Future
+### P3
 - [ ] Customer order tracking
+- [ ] PageSpeed optimization
 - [ ] SMS notifications
-- [ ] Loyalty/rewards system
-
-## Known Limitations
-- Delivery restricted to Bhopal only
-- No same-day delivery
-- No Cash on Delivery
-- Email notifications not yet implemented
 
 ## Change Log
 - **Jan 2025**: Initial e-commerce build
-- **Feb 2025**: Complete e-commerce rebuild (removed WhatsApp ordering, added product detail pages, custom cake enquiry)
-- **Mar 2025**: UI/UX Enhancement (mobile optimization, offer banner, bestseller badges, Emergent branding removed, Meta Pixel added)
-- **Mar 28, 2025**: Weight Selector & Product Logic Update
-  - Grouped Cakes/Cheesecakes weight variants into single cards with ½ Kg / 1 Kg selector
-  - Default weight: ½ Kg, price updates instantly on selection
-  - Added product type labels (CAKE, JAR DESSERT, etc.)
-  - Green "Add to Cart" buttons for prominence
-  - Cart now stores and displays weight info
-  - Checkout includes weight in order summary
-  - All tests passing: 14/14 backend, 100% frontend (iteration_3)
+- **Feb 2025**: Complete rebuild (WhatsApp removal, product details, custom cake enquiry)
+- **Mar 2025**: UI/UX enhancement (mobile optimization, Meta Pixel, branding removal)
+- **Mar 28, 2025**: Weight selectors + product labels + cart integration (100% tests pass)
+- **Mar 28, 2025**: Resend email integration (order + enquiry notifications), default weight changed to 1 Kg
