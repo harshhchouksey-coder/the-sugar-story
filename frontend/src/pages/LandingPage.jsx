@@ -283,61 +283,123 @@ const HeroSection = () => {
   );
 };
 
-// Best Sellers Section with Premium Cards
+// Best Sellers Section - eCommerce Product Grid
 const BestSellersSection = () => {
-  return (
-    <section className="section-padding bg-cream relative overflow-hidden">
-      {/* Decorative */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-gradient-to-bl from-[#D4A574]/10 to-transparent blur-3xl" />
+  const [selectedWeights, setSelectedWeights] = useState({});
+  
+  const weightOptions = [
+    { label: '0.5 Kg', value: 0.5, multiplier: 1 },
+    { label: '1 Kg', value: 1, multiplier: 1.8 },
+    { label: '2 Kg', value: 2, multiplier: 3.5 }
+  ];
 
-      <div className="container-max relative z-10">
-        <div className="section-title">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-4" 
-            style={{ background: 'linear-gradient(135deg, #D4A574, #C4956A)', color: 'white' }}>
-            <Star size={16} fill="white" /> Customer Favorites
-          </span>
-          <h2>Our Best Sellers</h2>
-          <p>Loved by hundreds of dessert enthusiasts across Bhopal</p>
+  const getPrice = (basePrice, productId) => {
+    const weight = selectedWeights[productId] || 0.5;
+    const option = weightOptions.find(w => w.value === weight);
+    return Math.round(basePrice * (option?.multiplier || 1));
+  };
+
+  const handleAddToCart = (product) => {
+    const weight = selectedWeights[product.id] || 0.5;
+    // Meta Pixel tracking
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'AddToCart', {
+        content_name: product.name,
+        value: getPrice(product.price, product.id),
+        currency: 'INR'
+      });
+    }
+    // Navigate to shop
+    window.location.href = '/shop';
+  };
+
+  return (
+    <section className="py-8 md:py-12 px-4 bg-cream">
+      <div className="container-max">
+        {/* Section Header */}
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-xl md:text-2xl font-serif" style={{ color: 'var(--chocolate)' }}>
+              🔥 Bestsellers
+            </h2>
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Most loved by our customers</p>
+          </div>
+          <Link to="/shop" className="text-sm font-medium flex items-center gap-1" style={{ color: 'var(--caramel)' }}>
+            View All <ArrowRight size={16} />
+          </Link>
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Product Grid - eCommerce Style */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
           {bestSellers.map((product, index) => (
-            <div key={product.id} className="group animate-fadeInUp" style={{ animationDelay: `${index * 0.1}s` }}>
-              <div className="product-card h-full flex flex-col">
-                <div className="relative h-56 overflow-hidden">
+            <div key={product.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              {/* Product Image */}
+              <Link to="/shop" className="block relative">
+                <div className="aspect-square overflow-hidden">
                   <img 
                     src={product.image} 
-                    alt={`${product.name} - Best dessert in Bhopal`}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
-                  {/* Quick Order Button on Hover */}
-                  <Link 
-                    to="/shop"
-                    className="absolute bottom-4 left-4 right-4 btn-primary justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
-                  >
-                    <ShoppingBag size={16} /> Shop Now
-                  </Link>
                 </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <h4 className="mb-1 text-lg" style={{ color: 'var(--chocolate)', fontFamily: 'Cormorant Garamond, serif' }}>{product.name}</h4>
-                  <p className="text-sm mb-3 flex-1" style={{ color: 'var(--text-muted)' }}>{product.description}</p>
-                  <div className="flex items-center justify-between">
-                    <p className="price text-xl font-bold">Starting ₹{product.price}</p>
-                    <Link 
-                      to="/shop"
-                      className="lg:hidden btn-primary text-sm py-2 px-4"
+                {/* Bestseller Badge */}
+                <span className="absolute top-2 left-2 px-2 py-1 text-xs font-bold text-white rounded-full"
+                  style={{ background: 'linear-gradient(135deg, #FF6B6B, #EE5A5A)' }}>
+                  BESTSELLER
+                </span>
+                {/* Limited Stock */}
+                {index === 1 && (
+                  <span className="absolute top-2 right-2 px-2 py-1 text-xs font-medium text-white rounded-full bg-orange-500">
+                    Few Left!
+                  </span>
+                )}
+              </Link>
+              
+              {/* Product Info */}
+              <div className="p-3 md:p-4">
+                <h3 className="font-medium text-sm md:text-base mb-1 line-clamp-1" style={{ color: 'var(--chocolate)' }}>
+                  {product.name}
+                </h3>
+                
+                {/* Price */}
+                <p className="text-lg md:text-xl font-bold mb-3" style={{ color: 'var(--caramel-dark)' }}>
+                  ₹{getPrice(product.price, product.id)}
+                </p>
+                
+                {/* Weight Selector */}
+                <div className="flex gap-1 mb-3">
+                  {weightOptions.map(opt => (
+                    <button
+                      key={opt.value}
+                      onClick={() => setSelectedWeights({...selectedWeights, [product.id]: opt.value})}
+                      className={`flex-1 py-1.5 text-xs font-medium rounded-lg border-2 transition-all ${
+                        (selectedWeights[product.id] || 0.5) === opt.value
+                          ? 'border-[#C4956A] bg-[#C4956A] text-white'
+                          : 'border-gray-200 text-gray-600'
+                      }`}
                     >
-                      Order
-                    </Link>
-                  </div>
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
+                
+                {/* Add to Cart Button */}
+                <button
+                  onClick={() => handleAddToCart(product)}
+                  className="w-full py-3 text-sm font-semibold text-white rounded-xl active:scale-95 transition-transform"
+                  style={{ background: 'linear-gradient(135deg, var(--caramel), var(--caramel-dark))' }}
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
           ))}
         </div>
       </div>
+    </section>
+  );
+};
     </section>
   );
 };
