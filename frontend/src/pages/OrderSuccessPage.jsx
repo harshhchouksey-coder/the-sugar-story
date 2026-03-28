@@ -20,6 +20,18 @@ export default function OrderSuccessPage() {
     try {
       const response = await axios.get(`${API}/orders/${orderId}`);
       setOrder(response.data);
+      
+      // Meta Pixel: Track Purchase event
+      if (typeof window !== 'undefined' && window.fbq && response.data) {
+        const orderData = response.data;
+        window.fbq('track', 'Purchase', {
+          content_ids: orderData.items?.map(item => item.product_id) || [],
+          content_type: 'product',
+          value: orderData.total || 0,
+          currency: 'INR',
+          num_items: orderData.items?.length || 0
+        });
+      }
     } catch (error) {
       console.error('Error fetching order:', error);
     } finally {
