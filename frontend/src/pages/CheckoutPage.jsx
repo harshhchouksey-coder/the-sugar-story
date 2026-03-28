@@ -34,6 +34,17 @@ export default function CheckoutPage() {
       return;
     }
     fetchDeliverySettings();
+    
+    // Meta Pixel: Track InitiateCheckout event
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'InitiateCheckout', {
+        content_ids: items.map(item => item.product_id),
+        content_type: 'product',
+        value: total,
+        currency: 'INR',
+        num_items: items.length
+      });
+    }
   }, [items, navigate]);
 
   const fetchDeliverySettings = async () => {
