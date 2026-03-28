@@ -402,7 +402,3 @@ function ProductCard({ product, onAddToCart }) {
     </div>
   );
 }
-      </div>
-    </div>
-  );
-}
