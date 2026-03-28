@@ -400,9 +400,6 @@ const BestSellersSection = () => {
     </section>
   );
 };
-    </section>
-  );
-};
 
 export default function LandingPage() {
   return (
