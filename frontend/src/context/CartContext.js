@@ -98,6 +98,17 @@ export function CartProvider({ children }) {
         min_quantity: product.min_quantity || 1
       }
     });
+    
+    // Meta Pixel: Track AddToCart event
+    if (typeof window !== 'undefined' && window.fbq) {
+      window.fbq('track', 'AddToCart', {
+        content_name: product.name,
+        content_ids: [product.id],
+        content_type: 'product',
+        value: product.price * quantity,
+        currency: 'INR'
+      });
+    }
   };
   
   const updateQuantity = (productId, quantity) => {
