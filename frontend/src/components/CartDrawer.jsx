@@ -88,6 +88,9 @@ export default function CartDrawer() {
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-sm mb-1 truncate" style={{ color: 'var(--chocolate)' }}>
                       {item.name}
+                      {item.weight && (
+                        <span className="ml-1 text-xs font-normal text-pink-600">({item.weight})</span>
+                      )}
                     </h4>
                     <p className="text-sm font-bold mb-2" style={{ color: 'var(--caramel-dark)' }}>
                       ₹{item.price} × {item.quantity} = ₹{item.price * item.quantity}

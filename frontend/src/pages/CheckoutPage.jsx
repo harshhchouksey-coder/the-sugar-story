@@ -146,7 +146,7 @@ export default function CheckoutPage() {
         },
         items: items.map(item => ({
           product_id: item.product_id,
-          name: item.name,
+          name: item.weight ? `${item.name} (${item.weight})` : item.name,
           price: item.price,
           quantity: item.quantity,
           image: item.image
@@ -431,7 +431,7 @@ export default function CheckoutPage() {
                 {items.map(item => (
                   <div key={item.product_id} className="flex justify-between text-sm">
                     <span className="flex-1" style={{ color: 'var(--text-secondary)' }}>
-                      {item.name} × {item.quantity}
+                      {item.name}{item.weight ? ` (${item.weight})` : ''} × {item.quantity}
                     </span>
                     <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
                       ₹{item.price * item.quantity}

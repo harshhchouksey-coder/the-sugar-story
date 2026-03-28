@@ -1,0 +1,110 @@
+{
+  "summary": "Completed comprehensive testing of The Sugar Story Shop - Weight Selector and Product Features. All 14 backend API tests pass (100%). All frontend UI tests pass for weight selectors, type labels, cart integration, and checkout flow.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_shop_weight_features.py",
+    "/app/test_reports/pytest/pytest_results_v3.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "100% (14/14 tests passed)",
+    "frontend": "100% (all critical flows working)"
+  },
+  "test_credentials": {
+    "admin_email": "admin@thesugarstory.co.in",
+    "admin_password": "SugarStory@2025"
+  },
+  "seed_data_creation": "Test custom cake enquiry created during API testing (TEST_Customer)",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All weight selector features working correctly. 54 grouped products displayed (68 raw products with cake variants merged). Razorpay integration is LIVE - do not complete actual payments.",
+  "features_tested": {
+    "shop_page_loads": {
+      "status": "PASS",
+      "details": "54 grouped products displayed across 8 categories"
+    },
+    "product_type_labels": {
+      "status": "PASS",
+      "details": "CAKE label (pink) on Cakes/Cheesecakes, JAR DESSERT (amber) on Jar Cakes, category name on others (Brownies, Tea Cakes, Muffins, Donuts, Cookies)"
+    },
+    "weight_selector_cakes": {
+      "status": "PASS",
+      "details": "Weight selector (½ Kg / 1 Kg) appears ONLY on Cakes (7 products) and Cheesecakes (6 products)"
+    },
+    "no_weight_selector_others": {
+      "status": "PASS",
+      "details": "NO weight selector on Jar Cakes (14), Brownies (2), Tea Cakes (9), Muffins (5), Donuts (3), Cookies (7)"
+    },
+    "default_weight_selection": {
+      "status": "PASS",
+      "details": "Default weight is ½ Kg (first button highlighted with caramel color)"
+    },
+    "price_update_on_weight_change": {
+      "status": "PASS",
+      "details": "Price updates instantly when weight changes (e.g., Pineapple Cake: ½ Kg=₹800, 1 Kg=₹1500)"
+    },
+    "theme_cake_get_quote": {
+      "status": "PASS",
+      "details": "Theme Cake shows CUSTOM badge and Get Quote button instead of weight selector + Add to Cart"
+    },
+    "green_add_to_cart_button": {
+      "status": "PASS",
+      "details": "Add to Cart button uses green color gradient (#2D6A4F to #40916C)"
+    },
+    "cart_captures_weight": {
+      "status": "PASS",
+      "details": "Adding a cake to cart captures correct weight and price"
+    },
+    "cart_drawer_weight_info": {
+      "status": "PASS",
+      "details": "Cart drawer shows weight info in pink next to item name (e.g., 'Butterscotch Cake (0.5 Kg)')"
+    },
+    "cart_price_calculation": {
+      "status": "PASS",
+      "details": "Cart drawer price calculation is correct based on selected weight"
+    },
+    "in_cart_badge": {
+      "status": "PASS",
+      "details": "IN CART badge (green) appears on product card after adding to cart"
+    },
+    "category_filter": {
+      "status": "PASS",
+      "details": "Category filter works on desktop sidebar and mobile drawer"
+    },
+    "category_counts": {
+      "status": "PASS",
+      "details": "Category counts reflect grouped products (Cakes: 8, Cheesecakes: 6) not individual weight variants"
+    },
+    "mobile_view": {
+      "status": "PASS",
+      "details": "2-column grid, touch-friendly buttons, mobile filter drawer works"
+    },
+    "checkout_weight_info": {
+      "status": "PASS",
+      "details": "Checkout page displays weight info in order summary (e.g., 'Pineapple Cake (1 Kg) × 1')"
+    }
+  },
+  "api_tests_summary": {
+    "total_tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "test_categories": [
+      "Health Check (1 test)",
+      "Products API (8 tests) - categories, weight variants, pricing, theme cake",
+      "Delivery Settings (1 test)",
+      "Custom Cake Enquiry (1 test)",
+      "Category Filtering (1 test)",
+      "Product Details (2 tests)"
+    ]
+  }
+}
