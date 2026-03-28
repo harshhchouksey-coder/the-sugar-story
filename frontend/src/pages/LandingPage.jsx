@@ -278,13 +278,12 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 };
 
 // Best Sellers Section with Premium Cards
 const BestSellersSection = () => {
-
   return (
     <section className="section-padding bg-cream relative overflow-hidden">
       {/* Decorative */}
