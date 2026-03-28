@@ -293,28 +293,23 @@ const BestSellersSection = () => {
     { label: '2 Kg', value: 2, multiplier: 3.5 }
   ];
 
-  const getPrice = (basePrice, productId) => {
-    const weight = selectedWeights[productId] || 0.5;
-    const option = weightOptions.find(w => w.value === weight);
-    return Math.round(basePrice * (option?.multiplier || 1));
+  // Determine if product is a cake (needs weight selection)
+  const isCakeProduct = (name) => {
+    const cakeKeywords = ['cake', 'cheesecake', 'bento'];
+    return cakeKeywords.some(keyword => name.toLowerCase().includes(keyword));
   };
 
-  const handleAddToCart = (product) => {
-    const weight = selectedWeights[product.id] || 0.5;
-    // Meta Pixel tracking
-    if (typeof window !== 'undefined' && window.fbq) {
-      window.fbq('track', 'AddToCart', {
-        content_name: product.name,
-        value: getPrice(product.price, product.id),
-        currency: 'INR'
-      });
+  const getPrice = (product) => {
+    if (isCakeProduct(product.name)) {
+      const weight = selectedWeights[product.id] || 0.5;
+      const option = weightOptions.find(w => w.value === weight);
+      return Math.round(product.price * (option?.multiplier || 1));
     }
-    // Navigate to shop
-    window.location.href = '/shop';
+    return product.price;
   };
 
   return (
-    <section className="py-8 md:py-12 px-4 bg-cream">
+    <section className="py-8 md:py-12 px-4" style={{ background: 'var(--cream)' }}>
       <div className="container-max">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-6">
@@ -330,71 +325,82 @@ const BestSellersSection = () => {
         </div>
         
         {/* Product Grid - eCommerce Style */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-          {bestSellers.map((product, index) => (
-            <div key={product.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-              {/* Product Image */}
-              <Link to="/shop" className="block relative">
-                <div className="aspect-square overflow-hidden">
-                  <img 
-                    src={product.image} 
-                    alt={product.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                {/* Bestseller Badge */}
-                <span className="absolute top-2 left-2 px-2 py-1 text-xs font-bold text-white rounded-full"
-                  style={{ background: 'linear-gradient(135deg, #FF6B6B, #EE5A5A)' }}>
-                  BESTSELLER
-                </span>
-                {/* Limited Stock */}
-                {index === 1 && (
-                  <span className="absolute top-2 right-2 px-2 py-1 text-xs font-medium text-white rounded-full bg-orange-500">
-                    Few Left!
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {bestSellers.map((product, index) => {
+            const isCake = isCakeProduct(product.name);
+            return (
+              <div key={product.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all">
+                {/* Product Image */}
+                <Link to="/shop" className="block relative">
+                  <div className="aspect-square overflow-hidden bg-gray-50">
+                    <img 
+                      src={product.image} 
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  {/* Product Type Label */}
+                  <span className={`absolute top-2 left-2 px-2 py-1 text-xs font-semibold rounded-full ${
+                    isCake 
+                      ? 'bg-pink-100 text-pink-700' 
+                      : 'bg-amber-100 text-amber-700'
+                  }`}>
+                    {isCake ? '🎂 Cake' : '🍮 Jar Dessert'}
                   </span>
-                )}
-              </Link>
-              
-              {/* Product Info */}
-              <div className="p-3 md:p-4">
-                <h3 className="font-medium text-sm md:text-base mb-1 line-clamp-1" style={{ color: 'var(--chocolate)' }}>
-                  {product.name}
-                </h3>
-                
-                {/* Price */}
-                <p className="text-lg md:text-xl font-bold mb-3" style={{ color: 'var(--caramel-dark)' }}>
-                  ₹{getPrice(product.price, product.id)}
-                </p>
-                
-                {/* Weight Selector */}
-                <div className="flex gap-1 mb-3">
-                  {weightOptions.map(opt => (
-                    <button
-                      key={opt.value}
-                      onClick={() => setSelectedWeights({...selectedWeights, [product.id]: opt.value})}
-                      className={`flex-1 py-1.5 text-xs font-medium rounded-lg border-2 transition-all ${
-                        (selectedWeights[product.id] || 0.5) === opt.value
-                          ? 'border-[#C4956A] bg-[#C4956A] text-white'
-                          : 'border-gray-200 text-gray-600'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-                
-                {/* Add to Cart Button */}
-                <Link
-                  to="/shop"
-                  className="w-full py-2.5 md:py-3 text-sm font-semibold text-white rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform"
-                  style={{ background: 'linear-gradient(135deg, var(--caramel), var(--caramel-dark))' }}
-                >
-                  <ShoppingBag size={16} /> Add to Cart
+                  {/* Bestseller Badge */}
+                  <span className="absolute top-2 right-2 px-2 py-0.5 text-[10px] font-bold text-white rounded-full"
+                    style={{ background: 'linear-gradient(135deg, #FF6B6B, #EE5A5A)' }}>
+                    BEST
+                  </span>
                 </Link>
+                
+                {/* Product Info */}
+                <div className="p-4">
+                  {/* Product Name */}
+                  <h3 className="font-semibold text-sm md:text-base mb-2 line-clamp-1" style={{ color: 'var(--chocolate)' }}>
+                    {product.name}
+                  </h3>
+                  
+                  {/* Price */}
+                  <p className="text-xl md:text-2xl font-bold mb-3" style={{ color: 'var(--caramel-dark)' }}>
+                    ₹{getPrice(product)}
+                    {!isCake && product.description && (
+                      <span className="text-xs font-normal ml-1" style={{ color: 'var(--text-muted)' }}>each</span>
+                    )}
+                  </p>
+                  
+                  {/* Weight Selector - Only for Cakes */}
+                  {isCake && (
+                    <div className="flex gap-1.5 mb-4">
+                      {weightOptions.map(opt => (
+                        <button
+                          key={opt.value}
+                          onClick={() => setSelectedWeights({...selectedWeights, [product.id]: opt.value})}
+                          className={`flex-1 py-2 text-xs font-semibold rounded-lg border-2 transition-all ${
+                            (selectedWeights[product.id] || 0.5) === opt.value
+                              ? 'border-[#C4956A] bg-[#C4956A] text-white'
+                              : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  
+                  {/* Add to Cart Button - More Prominent */}
+                  <Link
+                    to="/shop"
+                    className="w-full py-3 md:py-3.5 text-sm font-bold text-white rounded-xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-md hover:shadow-lg"
+                    style={{ background: 'linear-gradient(135deg, #C4956A, #A67B5B)' }}
+                  >
+                    <ShoppingBag size={18} /> Add to Cart
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
