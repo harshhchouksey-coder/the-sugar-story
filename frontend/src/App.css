@@ -404,20 +404,260 @@
   color: var(--text-muted);
 }
 
-/* Responsive Utilities */
+/* ===== MOBILE-FIRST RESPONSIVE STYLES ===== */
+
+/* Base Mobile Styles */
 @media (max-width: 767px) {
-  .floating-whatsapp,
-  .floating-instagram {
+  /* Typography scaling for mobile */
+  h1 {
+    font-size: 1.875rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  h3 {
+    font-size: 1.125rem !important;
+  }
+  
+  p {
+    font-size: 0.9375rem !important;
+  }
+  
+  /* Section padding mobile */
+  .section-padding {
+    padding: 2.5rem 1rem;
+  }
+  
+  /* Hero mobile */
+  .hero-section {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  
+  /* Product cards mobile */
+  .product-card {
+    border-radius: 16px;
+  }
+  
+  .product-card:hover {
+    transform: none;
+  }
+  
+  .product-card:active {
+    transform: scale(0.98);
+  }
+  
+  /* Menu category mobile */
+  .menu-category {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+  
+  /* Buttons mobile - larger touch targets */
+  .btn-primary, .btn-secondary, .btn-whatsapp {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    min-height: 48px;
+  }
+  
+  /* Cart drawer mobile */
+  .cart-drawer {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  /* Section titles mobile */
+  .section-title h2 {
+    font-size: 1.5rem;
+  }
+  
+  .section-title p {
+    font-size: 0.875rem;
+  }
+  
+  /* Floating buttons mobile */
+  .floating-whatsapp {
     width: 52px;
     height: 52px;
-    bottom: 1.5rem;
+    bottom: 1.25rem;
+    right: 1.25rem;
   }
   
-  .floating-whatsapp {
-    right: 1.5rem;
+  /* Trust badges mobile */
+  .trust-badge {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
   }
   
-  .floating-instagram {
-    left: 1.5rem;
+  /* Form inputs mobile */
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 0.875rem 1rem;
+  }
+  
+  /* Mobile menu improvements */
+  .mobile-menu {
+    padding: 1.5rem;
+  }
+  
+  .mobile-menu a {
+    padding: 1rem;
+    font-size: 1rem;
   }
 }
+
+/* Small mobile devices */
+@media (max-width: 375px) {
+  h1 {
+    font-size: 1.625rem !important;
+  }
+  
+  .section-padding {
+    padding: 2rem 0.75rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section-padding {
+    padding: 3rem 1.5rem;
+  }
+}
+
+/* ===== PREMIUM ENHANCEMENTS ===== */
+
+/* Offer Banner */
+.offer-banner {
+  background: linear-gradient(135deg, #C4956A 0%, #D4A574 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Bestseller Badge */
+.badge-bestseller {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: linear-gradient(135deg, #FF6B6B, #EE5A5A);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+}
+
+/* Limited Stock Badge */
+.badge-limited {
+  background: linear-gradient(135deg, #FF9F43, #EE8B2F);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* Category Pills */
+.category-pill {
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: white;
+  color: var(--chocolate);
+  border: 2px solid var(--beige);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.category-pill:hover,
+.category-pill.active {
+  background: var(--caramel);
+  color: white;
+  border-color: var(--caramel);
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Delivery Highlights */
+.delivery-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.delivery-highlight-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--caramel), var(--gold));
+  color: white;
+}
+
+/* Weight Options */
+.weight-option {
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--beige);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: white;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.weight-option:hover,
+.weight-option.selected {
+  border-color: var(--caramel);
+  background: var(--caramel);
+  color: white;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Improve touch scrolling */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
