@@ -279,6 +279,10 @@ function ProductCard({ product, onAddToCart }) {
   
   // Check if this is a theme cake (needs custom enquiry)
   const isThemeCake = product.name?.toLowerCase().includes('theme') && product.category === 'Cakes';
+  
+  // Random bestseller (for demo - in production this would come from backend)
+  const isBestseller = product.id && (parseInt(product.id.slice(-1), 16) % 5 === 0);
+  const isLimitedStock = product.id && (parseInt(product.id.slice(-1), 16) % 7 === 0);
 
   const handleQuantityChange = (delta) => {
     const newQty = quantity + delta;
@@ -288,33 +292,41 @@ function ProductCard({ product, onAddToCart }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group">
+    <div className="bg-white rounded-2xl md:rounded-2xl rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all group">
       {/* Image - Clickable to Product Detail */}
       <Link to={isThemeCake ? "/custom-cake" : `/product/${product.id}`} className="block">
-        <div className="relative h-36 md:h-44 overflow-hidden">
+        <div className="relative h-32 sm:h-36 md:h-44 overflow-hidden">
           <img 
             src={product.image || 'https://images.unsplash.com/photo-1629980173150-90bb43d8ac50?w=500&q=80'} 
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
+          {/* Badges */}
+          {isBestseller && !isInCart && !isThemeCake && (
+            <span className="badge-bestseller">Bestseller</span>
+          )}
+          {isLimitedStock && !isBestseller && !isInCart && (
+            <span className="absolute top-2 left-2 badge-limited">Few Left!</span>
+          )}
           {product.weight && (
-            <span className="absolute top-2 right-2 px-2 py-1 text-xs bg-white/90 rounded-full">
+            <span className="absolute top-2 right-2 px-2 py-0.5 text-xs bg-white/90 rounded-full font-medium">
               {product.weight}
             </span>
           )}
           {isInCart && (
-            <span className="absolute top-2 left-2 px-2 py-1 text-xs bg-green-500 text-white rounded-full">
-              In Cart
+            <span className="absolute top-2 left-2 px-2 py-1 text-xs bg-green-500 text-white rounded-full font-medium">
+              ✓ In Cart
             </span>
           )}
           {isThemeCake && (
-            <span className="absolute top-2 left-2 px-2 py-1 text-xs text-white rounded-full"
+            <span className="absolute top-2 left-2 px-2 py-1 text-xs text-white rounded-full font-medium"
               style={{ background: 'linear-gradient(135deg, #C4956A, #A67B5B)' }}>
               Custom
             </span>
           )}
-          {/* View Details Overlay */}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          {/* View Details Overlay - Desktop only */}
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex items-center justify-center">
             <span className="flex items-center gap-1 text-white text-sm font-medium">
               <Eye size={16} /> {isThemeCake ? 'Get Quote' : 'View Details'}
             </span>
@@ -323,22 +335,22 @@ function ProductCard({ product, onAddToCart }) {
       </Link>
       
       {/* Content */}
-      <div className="p-4">
+      <div className="p-3 md:p-4">
         <Link to={isThemeCake ? "/custom-cake" : `/product/${product.id}`}>
-          <h3 className="font-medium text-sm md:text-base mb-1 line-clamp-2 hover:text-[#C4956A] transition-colors" style={{ color: 'var(--chocolate)' }}>
+          <h3 className="font-medium text-sm mb-1 line-clamp-1 hover:text-[#C4956A] transition-colors" style={{ color: 'var(--chocolate)' }}>
             {product.name}
           </h3>
         </Link>
-        <p className="text-xs mb-3 line-clamp-2" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-xs mb-2 line-clamp-1 hidden sm:block" style={{ color: 'var(--text-muted)' }}>
           {product.description}
         </p>
         
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-lg font-bold" style={{ color: 'var(--caramel-dark)' }}>
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-base md:text-lg font-bold" style={{ color: 'var(--caramel-dark)' }}>
             ₹{product.price}
           </span>
           {product.min_quantity > 1 && (
-            <span className="text-xs px-2 py-1 bg-amber-100 text-amber-700 rounded">
+            <span className="text-xs px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded">
               Min: {product.min_quantity}
             </span>
           )}
@@ -348,42 +360,48 @@ function ProductCard({ product, onAddToCart }) {
         {isThemeCake ? (
           <Link 
             to="/custom-cake"
-            className="w-full py-2 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 text-sm font-medium rounded-xl flex items-center justify-center gap-2 transition-colors active:scale-95"
             style={{ background: 'var(--caramel)', color: 'white' }}
           >
-            <Cake size={14} /> Get Custom Quote
+            <Cake size={14} /> Get Quote
           </Link>
         ) : (
           <div className="flex items-center gap-2">
-            <div className="flex items-center border rounded-lg overflow-hidden" style={{ borderColor: 'var(--beige)' }}>
+            {/* Quantity selector - hidden on mobile for cleaner look */}
+            <div className="hidden sm:flex items-center border rounded-lg overflow-hidden" style={{ borderColor: 'var(--beige)' }}>
               <button 
                 onClick={() => handleQuantityChange(-1)}
                 disabled={quantity <= (product.min_quantity || 1)}
-                className="p-2 hover:bg-gray-100 disabled:opacity-50"
+                className="p-1.5 hover:bg-gray-100 disabled:opacity-50"
                 data-testid={`decrease-qty-${product.id}`}
               >
-                <Minus size={14} />
+                <Minus size={12} />
               </button>
-              <span className="px-3 text-sm font-medium">{quantity}</span>
+              <span className="px-2 text-sm font-medium">{quantity}</span>
               <button 
                 onClick={() => handleQuantityChange(1)}
-                className="p-2 hover:bg-gray-100"
+                className="p-1.5 hover:bg-gray-100"
                 data-testid={`increase-qty-${product.id}`}
               >
-                <Plus size={14} />
+                <Plus size={12} />
               </button>
             </div>
             <Button 
               onClick={() => onAddToCart({ ...product, quantity })}
-              className="flex-1 text-sm py-2"
+              className="flex-1 text-sm py-2.5 rounded-xl active:scale-95 transition-transform"
               style={{ background: 'var(--caramel)' }}
               data-testid={`add-to-cart-${product.id}`}
             >
               <ShoppingCart size={14} className="mr-1" />
-              Add
+              <span className="sm:hidden">Add</span>
+              <span className="hidden sm:inline">Add to Cart</span>
             </Button>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
       </div>
     </div>
   );
