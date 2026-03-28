@@ -32,18 +32,18 @@ const Header = () => {
 
   return (
     <>
-      <header className={`header py-4 px-4 lg:px-8 ${scrolled ? 'scrolled' : ''}`}>
+      <header className={`header py-3 md:py-4 px-4 lg:px-8 top-8 ${scrolled ? 'scrolled' : ''}`}>
         <div className="container-max flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C4956A] to-[#A67B5B] flex items-center justify-center">
-              <Sparkles size={20} className="text-white" />
+          <a href="#home" className="flex items-center gap-2 md:gap-3">
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-[#C4956A] to-[#A67B5B] flex items-center justify-center">
+              <Sparkles size={16} className="text-white md:w-5 md:h-5" />
             </div>
-            <span className="font-serif text-xl lg:text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif', color: 'var(--chocolate)' }}>
+            <span className="font-serif text-lg md:text-xl lg:text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif', color: 'var(--chocolate)' }}>
               The Sugar Story
             </span>
           </a>
           
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
@@ -57,29 +57,29 @@ const Header = () => {
             ))}
           </nav>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             <Link 
               to="/shop"
-              className="hidden md:flex btn-primary text-sm shadow-lg shadow-[#C4956A]/20 hover:shadow-[#C4956A]/30"
+              className="btn-primary text-xs md:text-sm px-3 md:px-4 py-2 md:py-2.5 shadow-lg shadow-[#C4956A]/20"
               data-testid="header-shop-btn"
             >
-              <ShoppingBag size={18} />
-              Shop Now
+              <ShoppingBag size={16} />
+              <span className="hidden sm:inline">Shop Now</span>
             </Link>
             <button 
               onClick={handleInstagramClick}
-              className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 text-white shadow-lg"
+              className="hidden md:flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium transition-all hover:scale-105 text-white shadow-lg"
               style={{ background: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
             >
-              <Instagram size={18} />
-              Instagram
+              <Instagram size={16} />
+              <span className="hidden lg:inline">Instagram</span>
             </button>
             <button 
               className="lg:hidden p-2" 
               onClick={() => setMobileMenuOpen(true)}
               style={{ color: 'var(--chocolate)' }}
             >
-              <Menu size={24} />
+              <Menu size={22} />
             </button>
           </div>
         </div>
