@@ -138,12 +138,7 @@ const Header = () => {
 const HeroSection = () => {
   return (
     <>
-      {/* Offer Banner */}
-      <div className="offer-banner fixed top-0 left-0 right-0 z-[1001]">
-        🎉 <span className="font-semibold">10% OFF</span> on your first order! Use code: <span className="font-bold">SWEET10</span>
-      </div>
-      
-      <section id="home" className="hero-section pt-28 md:pt-24 lg:pt-28 relative overflow-hidden">
+      <section id="home" className="hero-section pt-20 md:pt-20 lg:pt-24 relative overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <div 
