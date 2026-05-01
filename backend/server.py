@@ -327,6 +327,141 @@ async def send_enquiry_notification_email(enquiry: dict):
     except Exception as e:
         logger.error(f"Error sending enquiry notification email: {str(e)}")
 
+async def send_customer_confirmation_email(order: dict):
+    """Send order confirmation email to the customer"""
+    try:
+        if not resend.api_key:
+            logger.warning("RESEND_API_KEY not configured, skipping customer email")
+            return
+
+        customer_email = order.get('customer', {}).get('email')
+        if not customer_email:
+            logger.warning("No customer email found, skipping customer confirmation")
+            return
+
+        customer_name = order.get('customer', {}).get('name', 'Customer')
+        items_html = ""
+        for item in order.get('items', []):
+            items_html += f"""<tr>
+                <td style="padding:10px;border-bottom:1px solid #f0e6da;">{item['name']}</td>
+                <td style="padding:10px;border-bottom:1px solid #f0e6da;text-align:center;">{item['quantity']}</td>
+                <td style="padding:10px;border-bottom:1px solid #f0e6da;text-align:right;">₹{item['price'] * item['quantity']}</td>
+            </tr>"""
+
+        delivery = order.get('delivery', {})
+        html_content = f"""
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+            <div style="background:linear-gradient(135deg,#C4956A,#A67B5B);padding:30px;text-align:center;border-radius:12px 12px 0 0;">
+                <h1 style="color:white;margin:0;font-size:28px;">Order Confirmed!</h1>
+                <p style="color:rgba(255,255,255,0.9);margin:8px 0 0;font-size:16px;">Thank you for your order, {customer_name}</p>
+            </div>
+            <div style="background:#fff;padding:24px;border:1px solid #f0e6da;border-top:none;">
+                <div style="background:#FDF8F3;padding:16px;border-radius:8px;text-align:center;margin-bottom:20px;">
+                    <p style="margin:0;color:#888;font-size:14px;">Order Number</p>
+                    <p style="margin:4px 0 0;font-size:24px;font-weight:700;color:#C4956A;">{order.get('order_number', 'N/A')}</p>
+                </div>
+                <h3 style="color:#5D4037;margin-top:0;">Your Items</h3>
+                <table style="width:100%;border-collapse:collapse;">
+                    <tr style="background:#C4956A;color:white;">
+                        <th style="padding:10px;text-align:left;">Item</th>
+                        <th style="padding:10px;text-align:center;">Qty</th>
+                        <th style="padding:10px;text-align:right;">Total</th>
+                    </tr>
+                    {items_html}
+                </table>
+                <div style="margin-top:16px;padding:12px;background:#FDF8F3;border-radius:8px;">
+                    <table style="width:100%;">
+                        <tr><td style="padding:4px 0;color:#888;">Subtotal</td><td style="text-align:right;">₹{order.get('subtotal', 0)}</td></tr>
+                        <tr><td style="padding:4px 0;color:#888;">Delivery</td><td style="text-align:right;">{'FREE' if order.get('delivery_charge', 0) == 0 else f"₹{order.get('delivery_charge', 0)}"}</td></tr>
+                        <tr><td style="padding:8px 0 0;font-size:18px;font-weight:700;color:#5D4037;">Total Paid</td><td style="text-align:right;font-size:18px;font-weight:700;color:#C4956A;">₹{order.get('total', 0)}</td></tr>
+                    </table>
+                </div>
+                <h3 style="color:#5D4037;margin-top:24px;">Delivery Details</h3>
+                <table style="width:100%;">
+                    <tr><td style="padding:4px 0;color:#888;width:100px;">Date</td><td style="font-weight:600;">{delivery.get('date', 'N/A')}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Time Slot</td><td style="font-weight:600;">{delivery.get('time_slot', 'N/A')}</td></tr>
+                    <tr><td style="padding:4px 0;color:#888;">Address</td><td>{order.get('customer', {}).get('address', '')}, {order.get('customer', {}).get('city', '')}</td></tr>
+                </table>
+                <div style="margin-top:24px;text-align:center;">
+                    <p style="color:#888;font-size:14px;">Questions? Reach us on WhatsApp</p>
+                    <a href="https://wa.me/919876543210" style="display:inline-block;padding:10px 24px;background:#25D366;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Chat on WhatsApp</a>
+                </div>
+            </div>
+            <div style="text-align:center;padding:16px;color:#999;font-size:12px;">
+                The Sugar Story, Bhopal
+            </div>
+        </div>
+        """
+
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [customer_email],
+            "subject": f"Order Confirmed - #{order.get('order_number', '')} | The Sugar Story",
+            "html": html_content
+        }
+
+        email_result = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Customer confirmation email sent to {customer_email}, email_id: {email_result.get('id', 'N/A')}")
+
+    except Exception as e:
+        logger.error(f"Error sending customer confirmation email: {str(e)}")
+
+async def send_order_status_email(order: dict, new_status: str):
+    """Send order status update email to customer"""
+    try:
+        if not resend.api_key:
+            return
+
+        customer_email = order.get('customer', {}).get('email')
+        if not customer_email:
+            return
+
+        customer_name = order.get('customer', {}).get('name', 'Customer')
+        status_messages = {
+            'preparing': ('Your order is being prepared!', 'Our team is freshly preparing your desserts with love.', '#F59E0B'),
+            'out_for_delivery': ('Your order is on its way!', 'Your delicious treats are out for delivery.', '#8B5CF6'),
+            'delivered': ('Order Delivered!', 'We hope you enjoy your treats. Thank you for choosing The Sugar Story!', '#22C55E'),
+            'cancelled': ('Order Cancelled', 'Your order has been cancelled. If you have questions, please contact us.', '#EF4444'),
+        }
+
+        if new_status not in status_messages:
+            return
+
+        title, message, color = status_messages[new_status]
+
+        html_content = f"""
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
+            <div style="background:{color};padding:30px;text-align:center;border-radius:12px 12px 0 0;">
+                <h1 style="color:white;margin:0;font-size:24px;">{title}</h1>
+            </div>
+            <div style="background:#fff;padding:24px;border:1px solid #f0e6da;border-top:none;">
+                <p style="font-size:16px;color:#5D4037;">Hi {customer_name},</p>
+                <p style="color:#666;line-height:1.6;">{message}</p>
+                <div style="background:#FDF8F3;padding:16px;border-radius:8px;margin:20px 0;">
+                    <p style="margin:0;color:#888;font-size:14px;">Order Number</p>
+                    <p style="margin:4px 0 0;font-size:20px;font-weight:700;color:#C4956A;">{order.get('order_number', 'N/A')}</p>
+                </div>
+                <div style="text-align:center;">
+                    <a href="https://wa.me/919876543210" style="display:inline-block;padding:10px 24px;background:#25D366;color:white;text-decoration:none;border-radius:8px;font-weight:600;">Contact Us on WhatsApp</a>
+                </div>
+            </div>
+            <div style="text-align:center;padding:16px;color:#999;font-size:12px;">The Sugar Story, Bhopal</div>
+        </div>
+        """
+
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [customer_email],
+            "subject": f"{title} - Order #{order.get('order_number', '')} | The Sugar Story",
+            "html": html_content
+        }
+
+        email_result = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Status update email sent to {customer_email} for status '{new_status}', email_id: {email_result.get('id', 'N/A')}")
+
+    except Exception as e:
+        logger.error(f"Error sending status update email: {str(e)}")
+
 # ==================== PUBLIC API ROUTES ====================
 
 @api_router.get("/")
@@ -468,9 +603,10 @@ async def verify_payment(payment_data: PaymentVerify):
         # Get updated order
         order = await db.orders.find_one({"id": payment_data.order_id})
         
-        # Send notification email
+        # Send notification emails
         if order:
             await send_order_notification_email(order)
+            asyncio.create_task(send_customer_confirmation_email(order))
         
         return {
             "success": True,
@@ -552,7 +688,28 @@ async def update_order_status(
     if result.modified_count == 0:
         raise HTTPException(status_code=404, detail="Order not found")
     
-    return {"success": True, "message": f"Order status updated to {status_data.status}"}
+    # Send status update email to customer
+    order = await db.orders.find_one({"id": order_id}, {"_id": 0})
+    if order:
+        asyncio.create_task(send_order_status_email(order, status_data.status))
+    
+    # Generate WhatsApp link for admin
+    customer_phone = order.get('customer', {}).get('phone', '') if order else ''
+    customer_name = order.get('customer', {}).get('name', '') if order else ''
+    order_number = order.get('order_number', '') if order else ''
+    status_labels = {
+        'new': 'received', 'preparing': 'being prepared',
+        'out_for_delivery': 'out for delivery', 'delivered': 'delivered', 'cancelled': 'cancelled'
+    }
+    status_text = status_labels.get(status_data.status, status_data.status)
+    wa_message = f"Hi {customer_name}! Your order #{order_number} from The Sugar Story is now *{status_text}*. Thank you for choosing us!"
+    wa_link = f"https://wa.me/91{customer_phone}?text={wa_message}" if customer_phone else None
+    
+    return {
+        "success": True,
+        "message": f"Order status updated to {status_data.status}",
+        "whatsapp_link": wa_link
+    }
 
 @api_router.get("/admin/products")
 async def get_admin_products(admin: dict = Depends(get_current_admin)):
@@ -676,6 +833,67 @@ async def update_enquiry_status(
         raise HTTPException(status_code=404, detail="Enquiry not found")
     
     return {"success": True, "message": f"Enquiry status updated to {new_status}"}
+
+@api_router.get("/admin/analytics")
+async def get_analytics(admin: dict = Depends(get_current_admin)):
+    """Enhanced analytics for admin dashboard"""
+    from datetime import timezone
+    now = datetime.now(timezone.utc)
+    today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    week_ago = today - timedelta(days=7)
+    month_ago = today - timedelta(days=30)
+
+    # Revenue by period
+    async def revenue_for_period(start):
+        pipeline = [
+            {"$match": {"payment_status": "paid", "created_at": {"$gte": start}}},
+            {"$group": {"_id": None, "total": {"$sum": "$total"}, "count": {"$sum": 1}}}
+        ]
+        result = await db.orders.aggregate(pipeline).to_list(1)
+        return result[0] if result else {"total": 0, "count": 0}
+
+    today_stats = await revenue_for_period(today)
+    week_stats = await revenue_for_period(week_ago)
+    month_stats = await revenue_for_period(month_ago)
+
+    # Order status breakdown
+    status_pipeline = [
+        {"$match": {"payment_status": "paid"}},
+        {"$group": {"_id": "$order_status", "count": {"$sum": 1}}}
+    ]
+    status_breakdown = await db.orders.aggregate(status_pipeline).to_list(20)
+    status_dict = {s["_id"]: s["count"] for s in status_breakdown}
+
+    # Top selling products (by quantity)
+    top_products_pipeline = [
+        {"$match": {"payment_status": "paid"}},
+        {"$unwind": "$items"},
+        {"$group": {"_id": "$items.name", "quantity": {"$sum": "$items.quantity"}, "revenue": {"$sum": {"$multiply": ["$items.price", "$items.quantity"]}}}},
+        {"$sort": {"quantity": -1}},
+        {"$limit": 10}
+    ]
+    top_products = await db.orders.aggregate(top_products_pipeline).to_list(10)
+
+    # Daily revenue for last 7 days
+    daily_pipeline = [
+        {"$match": {"payment_status": "paid", "created_at": {"$gte": week_ago}}},
+        {"$group": {
+            "_id": {"$dateToString": {"format": "%Y-%m-%d", "date": "$created_at"}},
+            "revenue": {"$sum": "$total"},
+            "orders": {"$sum": 1}
+        }},
+        {"$sort": {"_id": 1}}
+    ]
+    daily_stats = await db.orders.aggregate(daily_pipeline).to_list(7)
+
+    return {
+        "today": {"revenue": today_stats.get("total", 0), "orders": today_stats.get("count", 0)},
+        "week": {"revenue": week_stats.get("total", 0), "orders": week_stats.get("count", 0)},
+        "month": {"revenue": month_stats.get("total", 0), "orders": month_stats.get("count", 0)},
+        "status_breakdown": status_dict,
+        "top_products": [{"name": p["_id"], "quantity": p["quantity"], "revenue": p["revenue"]} for p in top_products],
+        "daily_stats": [{"date": d["_id"], "revenue": d["revenue"], "orders": d["orders"]} for d in daily_stats]
+    }
 
 @api_router.post("/admin/test-email")
 async def test_email_notification(admin: dict = Depends(get_current_admin)):
